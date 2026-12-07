@@ -6,10 +6,10 @@ endobj
 << /Type /Pages /Count 1 /Kids [21 0 R] >>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding << /BaseEncoding /WinAnsiEncoding /Differences [160 /Lcaron /Tcaron /aacute /ccaron /dcaron /eacute /iacute /lacute /lcaron /ncaron /oacute /ocircumflex /scaron /tcaron /uacute /yacute /zcaron /periodcentered] >> >>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding << /BaseEncoding /WinAnsiEncoding /Differences [160 /Lcaron /Tcaron /aacute /ccaron /dcaron /eacute /iacute /lacute /lcaron /ncaron /oacute /ocircumflex /scaron /tcaron /uacute /yacute /zcaron /periodcentered] >> >>
 endobj
 5 0 obj
 << /Type /XObject /Subtype /Form /BBox [0 0 65.1969 65.1969] /Resources << >> /Length 1732 >>
@@ -533,12 +533,12 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 841.8898 595.2756] /Resources << /Font << /F 3 0 R /B 4 0 R >> /XObject << /P1 5 0 R /P2 6 0 R /P3 7 0 R /P4 8 0 R /P5 9 0 R /P6 10 0 R /P7 11 0 R /P8 12 0 R /P9 13 0 R /P10 14 0 R /P11 15 0 R /P12 16 0 R /P13 17 0 R /P14 18 0 R /P15 19 0 R /P16 20 0 R >> >> /Contents 22 0 R >>
 endobj
 22 0 obj
-<< /Length 1584 >>
+<< /Length 1600 >>
 stream
 0.65 G 0.3 w [2 3] 0 d
 [] 0 d
 BT /B 20 Tf 34.0157 549.9213 Td (WONGO / DIELIKY) Tj ET
-BT /F 10 Tf 34.0157 530.0787 Td (01-16   /   Match the number on your card.) Tj ET
+BT /F 10 Tf 34.0157 530.0787 Td (01-16   /   N\242jdi dielik pod\250a \243\246sla na karte.) Tj ET
 q 1.5 0 0 1.5 48.189 415.2756 cm /P1 Do Q
 BT /B 17 Tf 153.0709 453.5433 Td (#01) Tj ET
 q 1.5 0 0 1.5 246.6142 415.2756 cm /P2 Do Q
@@ -579,27 +579,27 @@ xref
 0000000009 00000 n 
 0000000058 00000 n 
 0000000116 00000 n 
-0000000186 00000 n 
-0000000261 00000 n 
-0000002119 00000 n 
-0000003972 00000 n 
-0000005488 00000 n 
-0000007345 00000 n 
-0000009172 00000 n 
-0000010998 00000 n 
-0000012814 00000 n 
-0000013971 00000 n 
-0000015799 00000 n 
-0000017287 00000 n 
-0000019101 00000 n 
-0000020570 00000 n 
-0000022531 00000 n 
-0000024494 00000 n 
-0000026093 00000 n 
-0000027681 00000 n 
-0000028020 00000 n 
+0000000409 00000 n 
+0000000707 00000 n 
+0000002565 00000 n 
+0000004418 00000 n 
+0000005934 00000 n 
+0000007791 00000 n 
+0000009618 00000 n 
+0000011444 00000 n 
+0000013260 00000 n 
+0000014417 00000 n 
+0000016245 00000 n 
+0000017733 00000 n 
+0000019547 00000 n 
+0000021016 00000 n 
+0000022977 00000 n 
+0000024940 00000 n 
+0000026539 00000 n 
+0000028127 00000 n 
+0000028466 00000 n 
 trailer
 << /Size 23 /Root 1 0 R >>
 startxref
-29656
+30118
 %%EOF
