@@ -8,7 +8,7 @@ Build on your printed card before time runs out. Everyone plays at once and earn
 ## What you need
 
 - The shared pool of 16 numbered shapes: **40 pieces for 2–4 players or 80 for 5–8**, in the manifest quantities. These are not personal complete sets. Cube pitch is 20 mm, with 0.5 mm edge chamfers.
-- **Double-sided A5 D6 cards**, a normal six-sided die, timer, opaque gem bag and score paper. The download has **36 numbered packs of 8 cards**. Easy is on the front, hard on the back. Each side has one footprint and six piece lists.
+- **Double-sided A6 D6 cards**, a normal six-sided die, timer, opaque gem bag and score paper. The download has **36 numbered packs of 8 cards**. Easy is on the front, hard on the back. Each side has one footprint and six piece lists.
 - **90 gems:** 18 red, 27 blue, 18 green and 27 amber. One set works for every player count.
 
 | Gem | Points |
@@ -63,7 +63,7 @@ Every printed alternative is independently solved, and every common die result c
 
 ## Printing and care
 
-Print the **D6 physical cards** on 250 gsm, 320 × 450 mm stock in portrait. Select **actual size (100%)**, one PDF page per side and **long-edge duplex**. The deck has 144 pages on 72 sheets. Each sheet yields four A5 cards. Before cutting, measure the 40 mm guide and check that pack and card numbers match on both sides. Cut at the marks in the margins. Keep packs and blocks together.
+Print the **D6 physical cards** on 250 gsm, 320 × 450 mm stock in portrait. Select **actual size (100%)**, one PDF page per side and **long-edge duplex**. The deck has 72 pages on 36 sheets. Each sheet yields eight A6 cards (148 × 105 mm). Before cutting, measure the 40 mm guide and check that pack and card numbers match on both sides. Cut at the marks in the margins. Keep packs and blocks together.
 
 Models use 20 mm cubes, 0.5 mm chamfers, 0.1 mm layers, 3 walls and a 5% gyroid starting profile. Print a small fit sample first: low infill and printer settings need a physical test.
 

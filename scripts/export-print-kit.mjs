@@ -1,9 +1,9 @@
-// Deterministic print assets: 20 mm Bambu plates and four-up A5 duplex puzzle cards.
+// Deterministic print assets: 20 mm Bambu plates and eight-up A6 duplex puzzle cards.
 // Geometry data derives from ps78/Ubongo; see LICENSE and docs/PIECES.md.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { cardPolygons } from './lib/card-view.mjs';
 import path from 'node:path';
-import { stock, duplexPages, cardWidth, cardHeight, marksSvg, sheetGeometry } from './lib/press-sheet.mjs';
+import { stock, duplexPages, cardWidth, cardHeight, cardsPerPage, marksSvg, sheetGeometry } from './lib/press-sheet.mjs';
 import { centeredLayout, projectionGap } from './lib/plate-layout.mjs';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -59,7 +59,7 @@ for(let ci=0;ci<colours.length;ci++){
  await write('public/downloads/bambu/'+filename,data);kitEntries.push(['Plates/'+filename,data]);plateList.push({file:filename,color:group[0].filament,count:instances.length,objects:records});
 }
 const estimates=JSON.parse(await readFile(path.join(root,'docs/print-estimates.json'),'utf8'));
-const readme='WONGO / BAMBU P1S / 20 mm\n\nOpen each Plates/*.3mf as a PROJECT in Bambu Studio, not as geometry only.\nConfirm P1S, 0.4 mm nozzle, build plate and matching Flashforge PLA Matte spool.\nSlice and preview before printing. Projects are editable and contain no G-code.\nPrint each colour once for 40 pieces (2-4 players); twice for 80 (5-8 players).\n\n0.10 mm layers including first layer; 3 walls; '+printConfig.infillPercent+'% gyroid; 0.8 mm top/bottom.\nNo supports, brim or prime tower; by-layer printing; at least 6 mm between actual projected shapes, including upper layers. Four XY rotations let pieces nest into unused footprint space. All objects form one compact centered group, inside the central 200 x 200 mm region.\nTextured PEI starting profile: nozzle 220 C, bed 55 C, volumetric cap 8 mm3/s.\nThe filament settings derive from Generic PLA and are not physically calibrated.\nUse your calibrated filament profile if available. Print a small sample first.\nEach 20 mm voxel has a 0.5 mm 45-degree chamfer, with shallow visible seam grooves. Lattice pitch and shape IDs are unchanged. Only yellow Gate #04 has 0.15 mm relief per inner slot wall (20.30 mm opening). All exterior dimensions and all other models are unchanged; compatible with previously printed pieces. Do not uniformly scale these models. Print a yellow Gate #04 fit sample before a full run. No embossed IDs. Previous slicer estimates describe the v1 geometry; re-slice these v2 plates for current time and filament.\n\nUse ONLY matching 20 mm puzzle grids at 100% / actual size.\nCards: downloads/puzzles/wongo-d6-20mm.pdf or the companion HTML.\nPortrait 320 x 450 mm (250 gsm). Four A5 cards (148 x 210 mm) per side. Duplex: flip on LONG edge.\nPrint at 100%. Check the 40 mm guide in the waste and cut to the exterior ticks. Easy fronts and hard backs use the same physical slot.\nD6 set: '+(dice.doubleSidedCards/2)+' pages = '+(dice.doubleSidedCards/4)+' sheets = '+dice.doubleSidedCards+' double-sided A5 cards in '+dice.packCount+' packs. Six choices share each footprint. Use one common die and one common difficulty; keep printed packs and four-player blocks together. The original single-puzzle catalogue remains available separately.\n\nSource/provenance: https://github.com/durasj/wongo.duras.me\nGeometry adapted from ps78/Ubongo, GPL-3.0. See LICENSE and Source/.\nBundled Bambu profile inputs: BambuStudio v02.08.02.61, AGPL-3.0.\n';
+const readme='WONGO / BAMBU P1S / 20 mm\n\nOpen each Plates/*.3mf as a PROJECT in Bambu Studio, not as geometry only.\nConfirm P1S, 0.4 mm nozzle, build plate and matching Flashforge PLA Matte spool.\nSlice and preview before printing. Projects are editable and contain no G-code.\nPrint each colour once for 40 pieces (2-4 players); twice for 80 (5-8 players).\n\n0.10 mm layers including first layer; 3 walls; '+printConfig.infillPercent+'% gyroid; 0.8 mm top/bottom.\nNo supports, brim or prime tower; by-layer printing; at least 6 mm between actual projected shapes, including upper layers. Four XY rotations let pieces nest into unused footprint space. All objects form one compact centered group, inside the central 200 x 200 mm region.\nTextured PEI starting profile: nozzle 220 C, bed 55 C, volumetric cap 8 mm3/s.\nThe filament settings derive from Generic PLA and are not physically calibrated.\nUse your calibrated filament profile if available. Print a small sample first.\nEach 20 mm voxel has a 0.5 mm 45-degree chamfer, with shallow visible seam grooves. Lattice pitch and shape IDs are unchanged. Only yellow Gate #04 has 0.15 mm relief per inner slot wall (20.30 mm opening). All exterior dimensions and all other models are unchanged; compatible with previously printed pieces. Do not uniformly scale these models. Print a yellow Gate #04 fit sample before a full run. No embossed IDs. Previous slicer estimates describe the v1 geometry; re-slice these v2 plates for current time and filament.\n\nUse ONLY matching 20 mm puzzle grids at 100% / actual size.\nCards: downloads/puzzles/wongo-d6-20mm.pdf or the companion HTML.\nPortrait 320 x 450 mm (250 gsm). Eight A6 cards (148 x 105 mm) per side. Duplex: flip on LONG edge.\nPrint at 100%. Check the 40 mm guide in the waste and cut to the exterior ticks. Easy fronts and hard backs use the same physical slot.\nD6 set: '+(dice.pressSheets*2)+' pages = '+(dice.pressSheets)+' sheets = '+dice.doubleSidedCards+' double-sided A6 cards in '+dice.packCount+' packs. Six choices share each footprint. Use one common die and one common difficulty; keep printed packs and four-player blocks together. The original single-puzzle catalogue remains available separately.\n\nSource/provenance: https://github.com/durasj/wongo.duras.me\nGeometry adapted from ps78/Ubongo, GPL-3.0. See LICENSE and Source/.\nBundled Bambu profile inputs: BambuStudio v02.08.02.61, AGPL-3.0.\n';
 await write('public/downloads/bambu/README.txt',readme);
 await write('public/downloads/bambu/plate-manifest.json',JSON.stringify({unitMm:unit,chamferMm:printConfig.chamferMm,slotReliefMm:printConfig.slotReliefMm,slotReliefPieceId:printConfig.slotReliefPieceId,layoutVersion:'nested-center-v3',gapMm:printConfig.plateGapMm,maxSpanMm:printConfig.plateMaxSpanMm,layerHeightMm:0.1,nozzleMm:0.4,infillPercent:printConfig.infillPercent,infillPattern:printConfig.infillPattern,plates:plateList},null,2)+'\n');
 await write('public/downloads/bambu/slicer-estimates.json',JSON.stringify(estimates,null,2)+'\n');
@@ -75,7 +75,7 @@ const easy = puzzles.filter(p => p.difficulty === 'easy');
 const hard = puzzles.filter(p => p.difficulty === 'hard');
 const pages = duplexPages(easy, hard);
 const bounds=p=>({w:Math.max(...p.footprint.map(v=>v[0]))+1,h:Math.max(...p.footprint.map(v=>v[1]))+1});
-for(const p of puzzles){const {w,h}=bounds(p);if(w>5||h>5)throw Error('Puzzle exceeds A5 board layout: '+p.code);}
+for(const p of puzzles){const {w,h}=bounds(p);if(w>5||h>5)throw Error('Puzzle exceeds A6 board layout: '+p.code);}
 const illustrations = new Map(manifest.pieces.map(p => [p.id, cardPolygons(p.printCubes)]));
 const polygons = piece => illustrations.get(piece.id);
 const rgb=(hex,shade=1)=>[1,3,5].map(i=>Math.min(255,parseInt(hex.slice(i,i+2),16)*shade)/255);
@@ -84,12 +84,33 @@ const icon=piece=>'<svg aria-hidden="true"><use href="#piece-'+piece.id+'" width
 const footprint=p=>{const {w,h}=bounds(p),maxY=h-1;return '<svg class="board" width="'+w*unit+'mm" height="'+h*unit+'mm" viewBox="0 0 '+w+' '+h+'">'+p.footprint.map(([x,y])=>'<rect x="'+x+'" y="'+(maxY-y)+'" width="1" height="1" fill="white" stroke="#444" stroke-width=".015"/>').join('')+'</svg>';};
 const difficultyLabel = difficulty => difficulty === 'easy' ? 'Ľahká · 3 dieliky' : 'Ťažká · 4 dieliky';
 const card=p=>'<article class="card" data-code="'+p.code+'"><header><b>WONGO</b><strong>'+p.code+'</strong></header><p class="level">'+difficultyLabel(p.difficulty)+' · 2 vrstvy</p><div class="board-area">'+footprint(p)+'</div><p class="required">DIELIKY</p><div class="pieces">'+p.pieceIds.map(id=>'<div>'+icon(get(id))+'<b>#'+String(id).padStart(2,'0')+'</b></div>').join('')+'</div><footer><p>Vyplň celý plánik do výšky dvoch kociek.</p></footer></article>';
-const css='@page{size:320mm 450mm;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#eee;font-family:Arial,sans-serif;color:#25332c}.sheet{width:320mm;height:450mm;display:grid;grid-template:repeat(2,210mm)/repeat(2,148mm);place-content:center;margin:8mm auto;background:white;position:relative;break-after:page}.press-marks{position:absolute;inset:0;pointer-events:none}.sheet:last-child{break-after:auto}.card{width:148mm;height:210mm;padding:9mm 10mm;display:flex;flex-direction:column;align-items:stretch;break-inside:avoid}.card header{display:flex;justify-content:space-between;align-items:center;height:10mm;border-bottom:.3mm solid #bbb;font-size:12pt}.card header b{font-size:17pt}.level{font-size:9pt;margin:4mm 0}.board-area{height:104mm;display:flex;justify-content:center;align-items:center;flex-shrink:0}.board{display:block;flex-shrink:0;overflow:visible}.required{font-size:8pt;font-weight:bold;margin:3mm 0 2mm}.pieces{display:flex;justify-content:space-around;height:30mm;flex-shrink:0;gap:3mm}.pieces>div{width:25mm;display:flex;flex-direction:column;align-items:center;gap:1mm}.pieces svg{width:23mm;height:23mm}.pieces b{font-size:9pt}footer{margin-top:auto;font-size:7pt}footer p{margin:2mm 0;line-height:1.4}.toolbar{max-width:1000px;margin:20px auto;padding:20px;background:white;line-height:1.6}.toolbar button{padding:12px;font-size:16px}.card svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}@media print{html,body{background:white}.toolbar{display:none}.sheet{margin:0}}';
+const css = `
+@page{size:320mm 450mm;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#eee;font:10pt Arial,sans-serif;color:#25332c}
+.sheet{width:320mm;height:450mm;display:grid;grid-template:repeat(4,105mm)/repeat(2,148mm);place-content:center;margin:8mm auto;background:white;position:relative;break-after:page}
+.press-marks{position:absolute;inset:0;pointer-events:none}
+.sheet:last-child{break-after:auto}
+.card,.dice-card{width:148mm;height:105mm;position:relative;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.board-area,.dice-board-area{position:absolute;inset:0 auto 0 0;width:105mm;display:grid;place-items:center}
+.board{display:block;overflow:visible}
+.card header,.card .level,.card .required,.card .pieces,.card footer{position:absolute;left:106mm;right:3.5mm;margin:0}
+.card header{top:6mm;display:grid;gap:2mm}
+.card header b{font-size:15pt}.card header strong{font-size:12pt}
+.level{top:23mm;font-size:8pt}
+.required{top:34mm;font-size:8pt;font-weight:bold}
+.pieces{top:40mm;display:grid;grid-template-columns:repeat(2,1fr);row-gap:2mm}
+.pieces>div,.dice-pieces>div{display:grid;justify-items:center;align-content:center}
+.pieces svg{width:15mm;height:15mm}.pieces b{font-size:8pt}
+.card footer{bottom:6mm;font-size:8pt}.card footer p{margin:0}
+.toolbar{max-width:1000px;margin:20px auto;padding:20px;background:white;line-height:1.6}.toolbar button{padding:12px;font-size:16px}
+@media print{html,body{background:white}.toolbar{display:none}.sheet{margin:0}}
+`;
 function sheetHtml(page, index, renderer) {
   return '<section class="sheet" data-side="'+(index%2?'back':'front')+'">'+marksSvg(stock)+page.map(renderer).join('')+'</section>';
 }
-const printInstructions = 'Štyri A5 karty na hárok. Papier 250 g/m², 320 × 450 mm. Tlačte na výšku pri 100 %, obojstranne s otáčaním po dlhej hrane. Na prvom hárku zmerajte 40 mm mierku a skontrolujte líce s rubom. Režte podľa značiek v okrajoch.';
-const html='<!doctype html>\n<html lang="sk"><head><meta charset="utf-8"><title>Wongo — obojstranné karty</title><style>'+css+'</style></head><body><nav class="toolbar"><h1>Wongo · 1 000 hlavolamov</h1><p>'+printInstructions+' 250 strán, 125 hárkov.</p><button onclick="window.print()">Vytlačiť</button> <a href="wongo-20mm-duplex.pdf">PDF na tlač</a></nav>'+iconSymbols+pages.map((page,i)=>sheetHtml(page,i,card)).join('')+'</body></html>\n';
+const printInstructions = 'Osem kariet A6 (148 × 105 mm) na hárok. Papier 250 g/m², 320 × 450 mm. Tlačte na výšku pri 100 %, obojstranne s otáčaním po dlhej hrane. Na prvom hárku zmerajte 40 mm mierku a skontrolujte líce s rubom. Režte podľa značiek v okrajoch.';
+const html='<!doctype html>\n<html lang="sk"><head><meta charset="utf-8"><title>Wongo — obojstranné karty</title><style>'+css+'</style></head><body><nav class="toolbar"><h1>Wongo · 1 000 hlavolamov</h1><p>'+printInstructions+' 126 strán, 63 hárkov.</p><button onclick="window.print()">Vytlačiť</button> <a href="wongo-20mm-duplex.pdf">PDF na tlač</a></nav>'+iconSymbols+pages.map((page,i)=>sheetHtml(page,i,card)).join('')+'</body></html>\n';
 await write('public/downloads/puzzles/wongo-20mm-duplex.html',html);
 
 // Vector PDF: millimetre-exact boards, vector piece illustrations, standard fonts.
@@ -119,21 +140,35 @@ function line(x,y,a,b){return fmt(x*MM)+' '+fmt(H-y*MM)+' m '+fmt(a*MM)+' '+fmt(
 const xobjRefs=pieces.map(piece=>{const shape=polygons(piece),scale=Math.min(23/shape.w,23/shape.h),lx=(23-shape.w*scale)/2,ty=(23-shape.h*scale)/2;let stream='';
  for(const a of shape.shapes){stream+=rgb(piece.hex,a.shade).map(fmt).join(' ')+' rg '+(['blue','red'].includes(piece.color)?'1 1 1 RG 0.3 w\n':'0.15 0.2 0.17 RG 0.22 w\n');const pts=a.points.map(([x,y])=>[(lx+(x-shape.minX)*scale)*MM,(23-ty-(y-shape.minY)*scale)*MM]);stream+=pts.map(([x,y],j)=>fmt(x)+' '+fmt(y)+(j?' l':' m')).join(' ')+' h B\n';}
  const id=objects.length;objects.push('<< /Type /XObject /Subtype /Form /BBox [0 0 '+fmt(23*MM)+' '+fmt(23*MM)+'] /Resources << >> /Length '+utf8(stream).length+' >>\nstream\n'+stream+'endstream');return '/P'+piece.id+' '+id+' 0 R';}).join(' ');
-function pdfcard(p,ox){const {w,h}=bounds(p);let s='0.15 0.2 0.17 rg 0.6 w\n'+text('WONGO',ox+10,17,17,true)+text(p.code,ox+82,17,12,true)+line(ox+10,21,ox+138,21)+text(difficultyLabel(p.difficulty)+' · 2 vrstvy',ox+10,29,9);
- const left=ox+(cardWidth-w*unit)/2,top=33+(104-h*unit)/2;
- s+='0.25 0.25 0.25 RG 0.35 w\n';
- for(const [x,y] of p.footprint)s+=fmt((left+x*unit)*MM)+' '+fmt(H-(top+(h-y)*unit)*MM)+' '+fmt(unit*MM)+' '+fmt(unit*MM)+' re S\n';
- s+=text('DIELIKY',ox+10,143,8,true);
- const n=p.pieceIds.length;
- for(let i=0;i<n;i++){const pce=get(p.pieceIds[i]),cx=ox+10+(128/n)*(i+.5);s+='q 1 0 0 1 '+fmt((cx-11.5)*MM)+' '+fmt(H-170*MM)+' cm /P'+pce.id+' Do Q\n0.15 0.2 0.17 rg\n'+text('#'+String(pce.id).padStart(2,'0'),cx-3,175,9,true);}
- s+='0.15 0.2 0.17 rg 0.4 w\n'+text('Vyplň celý plánik do výšky dvoch kociek.',ox+10,183,7);
- return s;}
+function pdfBoard(board, centerX) {
+  const {w,h} = bounds(board);
+  const left = centerX - w*unit/2, top = (cardHeight-h*unit)/2;
+  let stream = '0.25 0.25 0.25 RG 0.45 w\n';
+  for (const [x,y] of board.footprint) {
+    stream += fmt((left+x*unit)*MM)+' '+fmt(H-(top+(h-y)*unit)*MM)+' '+fmt(unit*MM)+' '+fmt(unit*MM)+' re S\n';
+  }
+  return stream;
+}
+function pdfPiece(id, center, top, size, labelSize) {
+  const scale = fmt(size/23), label = '#'+String(id).padStart(2,'0');
+  return 'q '+scale+' 0 0 '+scale+' '+fmt((center-size/2)*MM)+' '+fmt(H-(top+size)*MM)+' cm /P'+id+' Do Q\n'
+    +text(label,center-labelSize*.30,top+size+2.6,labelSize,true);
+}
+function pdfcard(p) {
+  let stream = pdfBoard(p,52.5)+'0.15 0.2 0.17 rg\n';
+  stream += text('WONGO',106,11,15,true)+text(p.code,106,19,12,true);
+  stream += text(difficultyLabel(p.difficulty)+' · 2 vrstvy',106,26,8)+text('DIELIKY',106,37,8,true);
+  for (const [i,id] of p.pieceIds.entries()) {
+    stream += pdfPiece(id,115+(i%2)*18.5,40+Math.floor(i/2)*21,15,8);
+  }
+  return stream+text('Vyplň plánik do výšky',106,95,8)+text('dvoch kociek.',106,99,8);
+}
 function manifestFields(pageList) {
-  return { pages: pageList.length, sheets: pageList.length/2, duplex: 'long-edge', paper: '320 x 450 mm portrait', stock, cardMm: [cardWidth, cardHeight], cardsPerPage: 4, cardsPerSheet: 4, backSlotsReversed: true };
+  return { pages: pageList.length, sheets: pageList.length/2, duplex: 'long-edge', paper: '320 x 450 mm portrait', stock, cardMm: [cardWidth, cardHeight], cardsPerPage, cardsPerSheet: cardsPerPage, backSlotsReversed: true };
 }
 await write('public/downloads/puzzles/manifest.json',JSON.stringify({unitMm:unit,puzzles:puzzles.length,...manifestFields(pages),front:'easy',back:'hard',layout:pages.map((p,i)=>({page:i+1,side:i%2?'back':'front',codes:p.map(a=>a.code)}))},null,2)+'\n');
 
-// Physical D6 edition: inventory-safe packs, eight double-sided A5 cards each.
+// Physical D6 edition: inventory-safe packs, eight double-sided A6 cards each.
 const dicePuzzles=JSON.parse(await readFile(path.join(root,'src/data/dice-puzzles.json'),'utf8'));
 const lookup=new Map([...puzzles,...dicePuzzles].map(p=>[p.code,p]));
 const dicePages = dice.packs.flatMap(pack => {
@@ -142,26 +177,58 @@ const dicePages = dice.packs.flatMap(pack => {
 });
 function dieSvg(value){const dots=[[[3,3]],[[1.5,1.5],[4.5,4.5]],[[1.5,1.5],[3,3],[4.5,4.5]],[[1.5,1.5],[4.5,1.5],[1.5,4.5],[4.5,4.5]],[[1.5,1.5],[4.5,1.5],[3,3],[1.5,4.5],[4.5,4.5]],[[1.5,1.3],[4.5,1.3],[1.5,3],[4.5,3],[1.5,4.7],[4.5,4.7]]][value-1];return '<svg class="die" viewBox="0 0 6 6" aria-label="'+value+'"><rect x=".2" y=".2" width="5.6" height="5.6" rx=".5" fill="white" stroke="#25332c" stroke-width=".3"/>'+dots.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".45" fill="#25332c"/>').join('')+'</svg>';}
 const packNumber=card=>card.id.split('-')[1];
-function diceCard(card){return '<article class="dice-card" data-id="'+card.id+'" data-pack="'+packNumber(card)+'"><header><b>WONGO</b><strong class="pack-badge">SADA '+packNumber(card)+'</strong></header><p class="dice-meta">'+difficultyLabel(card.difficulty)+' · Blok '+card.block+' · Karta '+card.slot+'<small>'+card.id+'</small></p><div class="dice-board-area">'+footprint(card)+'</div><div class="dice-choices">'+card.codes.map((code,i)=>{const p=lookup.get(code);return '<section class="dice-choice"><div class="dice-choice-label">'+dieSvg(i+1)+'<strong>'+code+'</strong></div><div class="dice-pieces">'+p.pieceIds.map(id=>'<div>'+icon(get(id))+'<span>#'+String(id).padStart(2,'0')+'</span></div>').join('')+'</div></section>';}).join('')+'</div><footer>Plánik vyplň do výšky dvoch kociek.</footer></article>';}
-const diceCss=css+' .dice-card{width:148mm;height:210mm;padding:8mm 10mm;display:flex;flex-direction:column;break-inside:avoid}.dice-card>header{height:9mm;display:flex;justify-content:space-between;align-items:center;border-bottom:.3mm solid #bbb;font-size:10pt}.dice-card>header>b{font-size:17pt}.pack-badge{background:#25332c;color:white;padding:1.2mm 2mm;font-size:18pt;line-height:1;print-color-adjust:exact;-webkit-print-color-adjust:exact}.dice-meta{height:5mm;margin:2mm 0 0;font-size:7pt;display:flex;justify-content:space-between;align-items:center}.dice-meta small{font-size:6pt}.dice-board-area{height:100mm;display:flex;align-items:center;justify-content:center;flex-shrink:0}.dice-choices{height:63mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,21mm);column-gap:3mm;flex-shrink:0}.dice-choice{height:21mm;border-top:.2mm solid #dedbd0;padding:1mm 0}.dice-choice-label{height:4.5mm;display:flex;gap:2mm;align-items:center;font-size:8pt}.die{height:4mm;width:4mm;flex-shrink:0}.dice-pieces{display:flex;justify-content:space-around;height:15mm}.dice-pieces>div{width:12.5mm;text-align:center;font-size:6.5pt;line-height:1.1}.dice-pieces svg{display:block;height:11.5mm;width:12.5mm}.dice-card>footer{margin-top:auto;font-size:6.5pt}.dice-card>footer p{margin:1mm 0 0}';
-const diceHtml='<!doctype html>\n<html lang="sk"><head><meta charset="utf-8"><title>Wongo D6 - fyzické A5 plániky</title><style>'+diceCss+'</style></head><body><nav class="toolbar"><h1>Wongo D6 - '+dice.doubleSidedCards+' obojstranných A5 plánikov</h1><p>'+dice.packCount+' sád po 8 kartách. '+printInstructions+' Spolu '+(dicePages.length/2)+' hárkov. Po rozstrihaní zoskupte karty podľa čísla sady na oboch stranách. Každá sada má 8 kariet. Všetci v kole používajú rovnaké číslo sady, každý skladá vlastný pôdorys. Ľahká strana vpredu, ťažká vzadu.</p><p>Pri 2–4 hráčoch používajte iba karty 1–4 (blok A) alebo iba 5–8 (blok B) z jednej sady. Pri 5–8 hráčoch použite prvé karty z jednej sady podľa počtu hráčov a 80 dielikov. Všetci zvoľte rovnakú náročnosť a raz spoločne hoďte kockou. Nemiešajte sady ani bloky pri zásobe 40 dielikov.</p><button onclick="window.print()">Vytlačiť</button> <a href="wongo-d6-20mm.pdf">PDF na tlač</a></nav>'+iconSymbols+dicePages.map((page,i)=>sheetHtml(page,i,diceCard)).join('')+'</body></html>\n';
+function diceBoard(card) {
+  const {w,h} = bounds(card);
+  // A quarter-turn preserves handedness and all six solutions.
+  const board = w <= 4 ? card : {footprint:card.footprint.map(([x,y])=>[h-1-y,x])};
+  const extents = bounds(board);
+  if (extents.w > 4 || extents.h > 5) throw Error('Board exceeds D6 panel: '+card.id);
+  return board;
+}
+function diceCard(card) {
+  const choices = card.codes.map((code,i) => {
+    const pieces = lookup.get(code).pieceIds.map(id=>'<div>'+icon(get(id))+'<b>#'+String(id).padStart(2,'0')+'</b></div>').join('');
+    return '<section class="dice-choice"><div class="dice-choice-label">'+dieSvg(i+1)+'<strong>'+code+'</strong></div><div class="dice-pieces">'+pieces+'</div></section>';
+  }).join('');
+  return '<article class="dice-card" data-id="'+card.id+'" data-pack="'+packNumber(card)+'"><div class="dice-board-area">'+footprint(diceBoard(card))+'</div><header><b>WONGO</b><strong class="pack-badge">SADA '+packNumber(card)+'</strong></header><p class="dice-meta"><span>'+difficultyLabel(card.difficulty)+'</span><span>Blok '+card.block+' · Karta '+card.slot+'</span></p><div class="dice-choices">'+choices+'</div><footer><span>'+card.id+'</span><span>2 vrstvy</span></footer></article>';
+}
+const diceCss = css+`
+.dice-board-area{width:88mm}
+.dice-card header,.dice-meta,.dice-choices,.dice-card footer{position:absolute;left:88mm;right:3mm;margin:0}
+.dice-card header,.dice-meta,.dice-card footer{display:flex;align-items:center;justify-content:space-between}
+.dice-card header{top:3mm;height:7mm;font-size:13pt}.pack-badge{background:#25332c;color:white;padding:.7mm 2mm;line-height:1.15}
+.dice-meta{top:11.5mm;font-size:8pt}
+.dice-choices{top:17mm}.dice-choice{height:13.6mm;border-top:.15mm solid #aeb5af;display:grid;grid-template-columns:16mm 1fr}
+.dice-choice-label{display:flex;flex-direction:column;justify-content:center;gap:1mm;font-size:6.5pt;white-space:nowrap}.die{width:4mm;height:4mm}
+.dice-pieces{display:flex;align-items:center}.dice-pieces>div{flex:1;min-width:0;font-size:7.2pt;line-height:1}
+.dice-pieces svg{height:9mm;width:9mm}.dice-card footer{bottom:2.5mm;font-size:7pt}
+`;
+const diceHtml='<!doctype html>\n<html lang="sk"><head><meta charset="utf-8"><title>Wongo D6 - fyzické A6 plániky</title><style>'+diceCss+'</style></head><body><nav class="toolbar"><h1>Wongo D6 - '+dice.doubleSidedCards+' obojstranných A6 plánikov</h1><p>'+dice.packCount+' sád po 8 kartách. '+printInstructions+' Spolu '+(dicePages.length/2)+' hárkov. Po rozstrihaní zoskupte karty podľa čísla sady na oboch stranách. Každá sada má 8 kariet. Všetci v kole používajú rovnaké číslo sady, každý skladá vlastný pôdorys. Ľahká strana vpredu, ťažká vzadu.</p><p>Pri 2–4 hráčoch používajte iba karty 1–4 (blok A) alebo iba 5–8 (blok B) z jednej sady. Pri 5–8 hráčoch použite prvé karty z jednej sady podľa počtu hráčov a 80 dielikov. Všetci zvoľte rovnakú náročnosť a raz spoločne hoďte kockou. Nemiešajte sady ani bloky pri zásobe 40 dielikov.</p><button onclick="window.print()">Vytlačiť</button> <a href="wongo-d6-20mm.pdf">PDF na tlač</a></nav>'+iconSymbols+dicePages.map((page,i)=>sheetHtml(page,i,diceCard)).join('')+'</body></html>\n';
 await write('public/downloads/puzzles/wongo-d6-20mm.html',diceHtml);
 function pdfDie(value,x,y){let s='0.15 0.2 0.17 RG 0.4 w 1 1 1 rg '+fmt(x*MM)+' '+fmt(H-(y+4)*MM)+' '+fmt(4*MM)+' '+fmt(4*MM)+' re B\n0.15 0.2 0.17 rg\n';const d=[[[2,2]],[[1,1],[3,3]],[[1,1],[2,2],[3,3]],[[1,1],[3,1],[1,3],[3,3]],[[1,1],[3,1],[2,2],[1,3],[3,3]],[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]]][value-1];for(const [a,b] of d)s+=fmt((x+a-.25)*MM)+' '+fmt(H-(y+b+.25)*MM)+' '+fmt(.5*MM)+' '+fmt(.5*MM)+' re f\n';return s;}
-function dicePdfCard(card,ox){const {w,h}=bounds(card);let s='0.15 0.2 0.17 rg 0.6 w\n'+text('WONGO',ox+10,16,17,true)+'0.15 0.2 0.17 rg '+fmt((ox+68)*MM)+' '+fmt(H-18*MM)+' '+fmt(70*MM)+' '+fmt(9*MM)+' re f\n1 1 1 rg\n'+text('SADA '+packNumber(card),ox+71,16,18,true)+'0.15 0.2 0.17 rg\n'+line(ox+10,20,ox+138,20)+text(difficultyLabel(card.difficulty)+' · Blok '+card.block+' · Karta '+card.slot,ox+10,26,8)+text(card.id,ox+109,26,6);
- const left=ox+(cardWidth-w*unit)/2,top=30+(100-h*unit)/2;s+='0.25 0.25 0.25 RG 0.35 w\n';for(const [x,y] of card.footprint)s+=fmt((left+x*unit)*MM)+' '+fmt(H-(top+(h-y)*unit)*MM)+' '+fmt(unit*MM)+' '+fmt(unit*MM)+' re S\n';
- for(let i=0;i<6;i++){const p=lookup.get(card.codes[i]),col=i%2,row=Math.floor(i/2),x=ox+10+col*65.75,y=134+row*21;s+='0.15 0.2 0.17 rg\n'+pdfDie(i+1,x,y)+text(p.code,x+6,y+3.1,8,true);for(let j=0;j<p.pieceIds.length;j++){const id=p.pieceIds[j],cx=x+(62.25/p.pieceIds.length)*(j+.5);s+='q 0.5 0 0 0.5 '+fmt((cx-5.75)*MM)+' '+fmt(H-(y+18)*MM)+' cm /P'+id+' Do Q\n0.15 0.2 0.17 rg\n'+text('#'+String(id).padStart(2,'0'),cx-2,y+20,7.2);}}
- return s+text('Plánik vyplň do výšky dvoch kociek.',ox+10,202,7);}
+function dicePdfCard(card) {
+  let stream = pdfBoard(diceBoard(card),44)+'0.15 0.2 0.17 rg\n'+text('WONGO',88,8.5,13,true);
+  stream += fmt(119*MM)+' '+fmt(H-10*MM)+' '+fmt(26*MM)+' '+fmt(7*MM)+' re f\n1 g\n';
+  stream += text('SADA '+packNumber(card),121,8.4,13,true)+'0.15 0.2 0.17 rg\n';
+  stream += text(difficultyLabel(card.difficulty),88,14.7,8)+text('Blok '+card.block+' · Karta '+card.slot,121,14.7,8);
+  for (const [i,code] of card.codes.entries()) {
+    const y = 17 + i*13.6, ids = lookup.get(code).pieceIds;
+    stream += '0.67 G 0.35 w\n'+line(88,y,145,y)+pdfDie(i+1,88.3,y+1.6)+text(code,88,y+9.7,6.5,true);
+    for (const [j,id] of ids.entries()) stream += pdfPiece(id,104+(j+.5)*41/ids.length,y+.65,9,7.2);
+  }
+  return stream+text(card.id,88,102,7)+text('2 vrstvy',136,102,7);
+}
 
 function drawSheet(stock, cards, render) {
   const {left, top, cuts, ruler, label} = sheetGeometry(stock);
   // Card and guide primitives use the existing 210 mm top-down coordinate space.
   const translate = (x,y) => 'q 1 0 0 1 '+fmt(x*MM)+' '+fmt(y*MM)+' cm\n';
   const marks = [...cuts,...ruler].map(segment=>line(...segment)).join('');
-  let stream = translate(0,stock.height-cardHeight)+'0.13 G 0.13 g 0.4252 w\n'+marks+text('40 mm',...label,8)+'Q\n';
+  let stream = translate(0,stock.height-H/MM)+'0.13 G 0.13 g 0.4252 w\n'+marks+text('40 mm',...label,8)+'Q\n';
   for (const [i,card] of cards.entries()) {
     const x = left + (i%2)*cardWidth;
     const y = top + Math.floor(i/2)*cardHeight;
-    stream += translate(x,stock.height-y-cardHeight)+render(card,0)+'Q\n';
+    stream += translate(x,stock.height-y-H/MM)+render(card)+'Q\n';
   }
   return stream;
 }
@@ -189,14 +256,14 @@ function makePdf(pageList, width, height, drawPage, duplex=false) {
 for (const [basename,layout,render] of [
   ['wongo-20mm-duplex',pages,pdfcard],
   ['wongo-d6-20mm',dicePages,dicePdfCard],
-  ['wongo-d6-expansion-13-36',dicePages.slice(12*4),dicePdfCard],
+  ['wongo-d6-expansion-13-36',dicePages.slice(12*2),dicePdfCard],
 ]) {
   await write('public/downloads/puzzles/'+basename+'.pdf',
     makePdf(layout,stock.width,stock.height,page=>drawSheet(stock,page,render),true));
 }
 await write('public/downloads/puzzles/press-marks.svg',marksSvg(stock));
 await write('public/downloads/puzzles/d6-manifest.json',JSON.stringify({...dice,...manifestFields(dicePages),pageLayout:dicePages.map((p,i)=>({page:i+1,ids:p.map(c=>c.id)}))},null,2)+'\n');
-console.log('Generated four-up duplex sheets for 250 gsm stock.');
+console.log('Generated eight-up duplex sheets for 250 gsm stock.');
 
 function pieceKey() {
   let stream = text('WONGO / DIELIKY',12,16,20,true);

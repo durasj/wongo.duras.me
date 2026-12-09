@@ -196,7 +196,7 @@ try {
   assert.notDeepEqual(await page.locator('.assignment .code-label').allTextContents(), codes);
   await page.getByRole('button', { name: 'Print this round', exact: true }).click();
   assert.equal(await page.locator('.print-card').count(), 8);
-  assert.equal(await page.locator('.print-sheet').count(), 2);
+  assert.equal(await page.locator('.print-sheet').count(), 1);
   await page.emulateMedia({ media: 'print' });
   await page.pdf({ path: 'test-results/eight-player-round.pdf', preferCSSPageSize: true, printBackground: true });
   await page.emulateMedia({ media: 'screen' });

@@ -14,9 +14,9 @@ Each 20 mm voxel has a 0.5 mm 45-degree chamfer, with shallow visible seam groov
 
 Use ONLY matching 20 mm puzzle grids at 100% / actual size.
 Cards: downloads/puzzles/wongo-d6-20mm.pdf or the companion HTML.
-Portrait 320 x 450 mm (250 gsm). Four A5 cards (148 x 210 mm) per side. Duplex: flip on LONG edge.
+Portrait 320 x 450 mm (250 gsm). Eight A6 cards (148 x 105 mm) per side. Duplex: flip on LONG edge.
 Print at 100%. Check the 40 mm guide in the waste and cut to the exterior ticks. Easy fronts and hard backs use the same physical slot.
-D6 set: 144 pages = 72 sheets = 288 double-sided A5 cards in 36 packs. Six choices share each footprint. Use one common die and one common difficulty; keep printed packs and four-player blocks together. The original single-puzzle catalogue remains available separately.
+D6 set: 72 pages = 36 sheets = 288 double-sided A6 cards in 36 packs. Six choices share each footprint. Use one common die and one common difficulty; keep printed packs and four-player blocks together. The original single-puzzle catalogue remains available separately.
 
 Source/provenance: https://github.com/durasj/wongo.duras.me
 Geometry adapted from ps78/Ubongo, GPL-3.0. See LICENSE and Source/.

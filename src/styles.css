@@ -13,26 +13,20 @@
 
 .edition-label{display:block;max-width:155px;margin-top:5px;font-size:9px;font-weight:600;line-height:1.5;letter-spacing:.03em;white-space:normal}.edition-banner{margin:0 0 24px;border-left:3px solid var(--green);padding:8px 12px;font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--green)}@media print{.edition-label{max-width:240px;font-size:8pt;letter-spacing:0}}
 
-/* Four A5 cards on the 250 gsm press sheet. */
+/* Eight 148 × 105 mm cards on 320 × 450 mm press stock. */
 @media print{
  @page{size:320mm 450mm;margin:0}
  html,body{margin:0;padding:0}
- .print-sheet{display:grid;grid-template:repeat(2,210mm)/repeat(2,148mm);place-content:center;width:320mm;height:450mm;position:relative;break-after:page;page-break-after:always}
- .print-sheet:last-child{break-after:auto;page-break-after:auto}
+ .print-sheet{display:grid;grid-template:repeat(4,105mm)/repeat(2,148mm);place-content:center;width:320mm;height:450mm;position:relative;break-after:page}
+ .print-sheet:last-child{break-after:auto}
  .print-sheet>.press-marks{position:absolute;inset:0;width:320mm;height:450mm;max-width:none}
- .print-card,.print-card:last-child{box-sizing:border-box;width:148mm;height:210mm;padding:8mm 10mm;break-after:auto;page-break-after:auto;break-inside:avoid;display:flex;flex-direction:column}
- .print-card>header{flex-shrink:0;height:12mm;padding-bottom:2mm;margin-bottom:3mm;gap:3mm}
- .print-card .brand{font-size:18pt;gap:2mm;letter-spacing:-1px}
- .print-card .brand-mark{display:none}
- .print-card .edition-label{font-size:5pt;max-width:32mm}
- .print-card header strong{font-size:11pt}
- .print-card header>div:last-child{font-size:7pt;gap:1mm}
- .print-card h2{font-size:10pt;margin:0 0 2mm}
- .print-board{height:104mm;flex-shrink:0;align-items:center;margin:0}
+ .print-card,.print-card:last-child{box-sizing:border-box;position:relative;width:148mm;height:105mm;padding:4mm 3mm 4mm 106mm;break-after:auto;page-break-after:auto;break-inside:avoid;display:flex;flex-direction:column}
+ .print-card>header{display:grid;gap:1mm;padding:0 0 2mm;margin:0;border-bottom:.2mm solid #bbb}
+ .print-card .brand{font-size:14pt;letter-spacing:-.3px}.print-card .brand-mark{display:none}
+ .print-card header strong{font-size:11pt}.print-card header>div:last-child{font-size:7pt;gap:1mm;text-align:left}
+ .print-card h2{font-size:10pt;margin:3mm 0 2mm}
+ .print-card .print-board{position:absolute;inset:0 auto 0 0;width:105mm;height:105mm;display:grid;place-items:center;margin:0}
  .print-card h3{font-size:8pt;margin:2mm 0}
- .print-pieces{height:29mm;flex-shrink:0;gap:3mm;margin:0;justify-content:space-around}
- .print-pieces .piece-icon{width:23mm;height:23mm}
- .print-pieces>div{gap:1mm}
- .print-pieces strong{font-size:8pt}
- .print-card>p{font-size:7pt;line-height:1.4;margin:3mm 0 0}
+ .print-card .print-pieces{height:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:2mm 0;margin:0}
+ .print-pieces .piece-icon{width:15mm;height:15mm}.print-pieces>div{gap:.5mm;align-items:center}.print-pieces strong{font-size:8pt}
 }

@@ -2,11 +2,11 @@
 
 The cube pitch is **20 mm**. Models use a **0.5 mm 45-degree chamfer on every voxel**. Shared joining faces are fused; shallow valleys make the voxel seams visible. Do not combine these pieces with the former 15 mm cards. The logical lattice, piece IDs, handedness and published puzzle meanings are unchanged.
 
-## Physical A5 D6 cards
+## Physical A6 D6 cards
 
-Download `/downloads/puzzles/wongo-d6-20mm.pdf` or its Slovak HTML companion. The file has **144 portrait pages on 72 duplex sheets of 250 gsm, 320 × 450 mm stock**, producing **288 double-sided A5 cards in 36 packs of eight**. Every card side has one footprint and six distinct die-selected piece lists. The pack contains 3,456 assignments drawn from **902 different independently verified puzzles**. The full original 1,000-puzzle single-card catalogue is retained separately at `/downloads/puzzles/wongo-20mm-duplex.pdf` and in the app.
+Download `/downloads/puzzles/wongo-d6-20mm.pdf` or its Slovak HTML companion. The file has **72 portrait pages on 36 duplex sheets of 250 gsm, 320 × 450 mm stock**, producing **288 double-sided A6 cards in 36 packs of eight**. Every card side has one footprint and six distinct die-selected piece lists. The pack contains 3,456 assignments drawn from **902 different independently verified puzzles**. The full original 1,000-puzzle single-card catalogue is retained separately at `/downloads/puzzles/wongo-20mm-duplex.pdf` and in the app.
 
-Print one PDF page per side at **100% / actual size** with **long-edge duplex**. On a proof sheet, measure the 40 mm guide and check the front and back card IDs against the light. The four 148 × 210 mm cards form a centered 296 × 420 mm block. Crop ticks for all six cuts and the scale sit in the waste. From the left cut at 12, 160 and 308 mm, and from the top at 15, 225 and 435 mm. The columns swap on the back of each row. Two identical decks require 144 sheets plus any proofs.
+Print one PDF page per side at **100% / actual size** with **long-edge duplex**. On a proof sheet, measure the 40 mm guide and check the front and back card IDs against the light. The eight 148 × 105 mm cards form a centered 296 × 420 mm block. Crop ticks for all eight cuts and the scale sit in the waste. From the left cut at 12, 160 and 308 mm, and from the top at 15, 120, 225, 330 and 435 mm. The columns swap on the back of each row. Each D6 sheet is one eight-card pack. Stand the trimmed cards on their 148 mm edge for 10 mm of clearance inside the 115 mm-high box. Two identical decks require 72 sheets plus any proofs.
 
 Use a single common difficulty and one shared D6 roll. For 2–4 players, select cards only from one four-card block A or B in one pack and use 40 pieces. For 5–8 use one eight-card pack and the 80-piece pool. Never freely mix packs or blocks with 40 pieces, or mix difficulty sides. All six rolls are inventory-checked for every supported player count. The game runs entirely on physical cards; the website is optional for solutions and practice.
 
@@ -38,7 +38,7 @@ Run `npm test`, `npm run build`, `npm run test:browser`, `npm run test:print` an
 
 The expanded deck adds 547 verified `WD6` puzzles; the online library now contains 1,547 puzzles including the unchanged original 1,000 `W3` entries. Sets 01–12 and every existing code retain their meanings. New sets 13–36 add different six-choice card faces, with usage balancing to reduce repeated individual puzzles. The 3,456 printed assignments use 902 unique puzzles: individual puzzles still recur. Keep used packs aside for four nine-round games without reusing a card.
 
-Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 96 pages on 48 duplex sheets of 320 × 450 mm stock. The full deck uses 72 sheets. Sort by the prominent SADA / SET number, then block and card slot.
+Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 48 pages on 24 duplex sheets of 320 × 450 mm stock. The full deck uses 36 sheets. Sort by the prominent SADA / SET number, then block and card slot.
 
 ## Fit and central-bed revision (2026-10-31)
 

@@ -8,7 +8,7 @@ Skladajte na vytlačenom plániku skôr, než vyprší čas. Všetci hrajú nara
 ## Čo potrebujete
 
 - Spoločnú zásobu 16 očíslovaných tvarov: **40 dielikov pre 2–4 hráčov alebo 80 pre 5–8**, v počtoch podľa zoznamu. Nejde o osobné kompletné súpravy. Raster kociek je 20 mm, skosenie hrán 0,5 mm.
-- **Obojstranné plániky D6 veľkosti A5**, bežnú šesťstennú kocku, časovač, nepriehľadné vrecúško a papier na skóre. Súbor má **36 očíslovaných sád po 8 kartách**. Ľahká strana je vpredu, ťažká vzadu. Na každej je jeden pôdorys a šesť zoznamov dielikov.
+- **Obojstranné plániky D6 veľkosti A6**, bežnú šesťstennú kocku, časovač, nepriehľadné vrecúško a papier na skóre. Súbor má **36 očíslovaných sád po 8 kartách**. Ľahká strana je vpredu, ťažká vzadu. Na každej je jeden pôdorys a šesť zoznamov dielikov.
 - **90 drahokamov:** 18 červených, 27 modrých, 18 zelených a 27 jantárových. Jedna súprava stačí pre všetky počty hráčov.
 
 | Drahokam | Body |
@@ -63,7 +63,7 @@ Každá tlačená možnosť je nezávisle vyriešená a každý spoločný hod o
 
 ## Tlač a starostlivosť
 
-Tlačte **fyzické plániky D6** na papier 250 g/m², 320 × 450 mm, na výšku. Zvoľte **skutočnú veľkosť (100 %)**, jednu stranu PDF na stranu hárka a **otáčanie po dlhej hrane**. Balík má 144 strán na 72 hárkoch. Z prvého hárka získate štyri karty A5. Pred rezaním zmerajte 40 mm mierku a skontrolujte čísla sád a kariet na líci a rube. Režte podľa značiek v okrajoch. Sady a bloky držte spolu.
+Tlačte **fyzické plániky D6** na papier 250 g/m², 320 × 450 mm, na výšku. Zvoľte **skutočnú veľkosť (100 %)**, jednu stranu PDF na stranu hárka a **otáčanie po dlhej hrane**. Balík má 72 strán na 36 hárkoch. Z prvého hárka získate osem kariet A6 (148 × 105 mm). Pred rezaním zmerajte 40 mm mierku a skontrolujte čísla sád a kariet na líci a rube. Režte podľa značiek v okrajoch. Sady a bloky držte spolu.
 
 Modely majú raster 20 mm, skosenie 0,5 mm, vrstvy 0,1 mm, 3 steny a východiskovo 5 % gyroid. Najprv vytlačte skúšobné dieliky: nízka výplň aj tlačové nastavenia vyžadujú fyzický test.
 
