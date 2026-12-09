@@ -63,7 +63,7 @@ Každá tlačená možnosť je nezávisle vyriešená a každý spoločný hod o
 
 ## Tlač a starostlivosť
 
-Stiahnite **fyzické plániky D6**. Tlačte A4 na šírku, **100 % / skutočná veľkosť**, bez prispôsobenia, okrajov, hlavičiek a pätičiek; obojstranne **otáčať po kratšej hrane**. Súbor má 288 strán na **144 listoch A4** a vznikne 288 obojstranných A5 kariet. Zadné pozície sú zámerne prehodené. Zmerajte **40 mm značku**, overte jeden list a strihajte v strede. Sady a bloky držte spolu. Na rub netlačte riešenia.
+Tlačte **fyzické plániky D6** na papier 250 g/m², 320 × 450 mm, na výšku. Zvoľte **skutočnú veľkosť (100 %)**, jednu stranu PDF na stranu hárka a **otáčanie po dlhej hrane**. Balík má 144 strán na 72 hárkoch. Z prvého hárka získate štyri karty A5. Pred rezaním zmerajte 40 mm mierku a skontrolujte čísla sád a kariet na líci a rube. Režte podľa značiek v okrajoch. Sady a bloky držte spolu.
 
 Modely majú raster 20 mm, skosenie 0,5 mm, vrstvy 0,1 mm, 3 steny a východiskovo 5 % gyroid. Najprv vytlačte skúšobné dieliky: nízka výplň aj tlačové nastavenia vyžadujú fyzický test.
 

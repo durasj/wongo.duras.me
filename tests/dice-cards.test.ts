@@ -8,7 +8,7 @@ import { pieces } from '../src/lib/pieces';
 import { solve, validateSolution } from '../src/lib/solver';
 
 test('physical D6 cards use six distinct, independently solvable alternatives per shared footprint',()=>{
- assert.equal(dice.packCount,36);assert.equal(dice.doubleSidedCards,288);assert.equal(dice.a4Sheets,144);
+ assert.equal(dice.packCount,36);assert.equal(dice.doubleSidedCards,288);assert.equal(dice.pressSheets,72);
  const ids=new Set<string>();const seen=new Set<string>();
  for(const pack of dice.packs){
   assert.equal(pack.cards.length,16);
@@ -30,8 +30,8 @@ test('every shared die roll fits each physical player count and both common diff
  }
 });
 
-test('both PDF catalogues retain their page counts and white outlines on red and blue pieces',()=>{
- for(const [name,count] of [['wongo-20mm-duplex.pdf',500],['wongo-d6-20mm.pdf',288]] as const){
+test('both PDF catalogues use four-up sheets and white outlines on red and blue pieces',()=>{
+ for(const [name,count] of [['wongo-20mm-duplex.pdf',250],['wongo-d6-20mm.pdf',144],['wongo-d6-expansion-13-36.pdf',96]] as const){
   const pdf=readFileSync(new URL('../public/downloads/puzzles/'+name,import.meta.url),'utf8');
   assert.equal((pdf.match(/\/Type \/Page \/Parent/g)??[]).length,count,name);
   for(const id of [5,9]){const match=pdf.match(new RegExp('/P'+id+' (\\d+) 0 R'));assert.ok(match);const body=pdf.split(match[1]+' 0 obj\n')[1]?.split('endobj')[0];assert.ok(body?.includes('1 1 1 RG 0.3 w'),name+' piece '+id);}
