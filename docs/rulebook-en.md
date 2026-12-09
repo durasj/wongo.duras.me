@@ -63,7 +63,7 @@ Every printed alternative is independently solved, and every common die result c
 
 ## Printing and care
 
-Download the **D6 physical cards**. Use A4 landscape, **100% / actual size**, no fitting, margins, headers or footers, and duplex **flip on the short edge**. The 288-page file uses **144 A4 sheets** and yields 288 double-sided A5 cards. Back slots are intentionally reversed. Measure the **40 mm guide**, check one sheet, then cut at the centre. Keep packs and blocks together. Do not print solutions on the backs.
+Print the **D6 physical cards** on 250 gsm, 320 × 450 mm stock in portrait. Select **actual size (100%)**, one PDF page per side and **long-edge duplex**. The deck has 144 pages on 72 sheets. Each sheet yields four A5 cards. Before cutting, measure the 40 mm guide and check that pack and card numbers match on both sides. Cut at the marks in the margins. Keep packs and blocks together.
 
 Models use 20 mm cubes, 0.5 mm chamfers, 0.1 mm layers, 3 walls and a 5% gyroid starting profile. Print a small fit sample first: low infill and printer settings need a physical test.
 

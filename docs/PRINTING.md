@@ -4,9 +4,9 @@ The cube pitch is **20 mm**. Models use a **0.5 mm 45-degree chamfer on every vo
 
 ## Physical A5 D6 cards
 
-Download `/downloads/puzzles/wongo-d6-20mm.pdf` or its bilingual HTML companion. The file has **288 A4 landscape pages on 144 duplex sheets**, producing **288 double-sided A5 cards in 36 packs of eight**. Every card side has one footprint and six distinct die-selected piece lists. The pack contains 3,456 assignments drawn from **902 different independently verified puzzles**. The full original 1,000-puzzle single-card catalogue is retained separately at `/downloads/puzzles/wongo-20mm-duplex.pdf` and in the app.
+Download `/downloads/puzzles/wongo-d6-20mm.pdf` or its Slovak HTML companion. The file has **144 portrait pages on 72 duplex sheets of 250 gsm, 320 × 450 mm stock**, producing **288 double-sided A5 cards in 36 packs of eight**. Every card side has one footprint and six distinct die-selected piece lists. The pack contains 3,456 assignments drawn from **902 different independently verified puzzles**. The full original 1,000-puzzle single-card catalogue is retained separately at `/downloads/puzzles/wongo-20mm-duplex.pdf` and in the app.
 
-Print **100% / actual size**, no fitting, no margins or browser headers/footers, and duplex **flip on the short edge**. Measure the 40 mm reference before a batch, check one sheet and cut in the centre. Back slots are reversed so the easy and hard sides share the correct card ID and slot.
+Print one PDF page per side at **100% / actual size** with **long-edge duplex**. On a proof sheet, measure the 40 mm guide and check the front and back card IDs against the light. The four 148 × 210 mm cards form a centered 296 × 420 mm block. Crop ticks for all six cuts and the scale sit in the waste. From the left cut at 12, 160 and 308 mm, and from the top at 15, 225 and 435 mm. The columns swap on the back of each row. Two identical decks require 144 sheets plus any proofs.
 
 Use a single common difficulty and one shared D6 roll. For 2–4 players, select cards only from one four-card block A or B in one pack and use 40 pieces. For 5–8 use one eight-card pack and the 80-piece pool. Never freely mix packs or blocks with 40 pieces, or mix difficulty sides. All six rolls are inventory-checked for every supported player count. The game runs entirely on physical cards; the website is optional for solutions and practice.
 
@@ -38,7 +38,7 @@ Run `npm test`, `npm run build`, `npm run test:browser`, `npm run test:print` an
 
 The expanded deck adds 547 verified `WD6` puzzles; the online library now contains 1,547 puzzles including the unchanged original 1,000 `W3` entries. Sets 01–12 and every existing code retain their meanings. New sets 13–36 add different six-choice card faces, with usage balancing to reduce repeated individual puzzles. The 3,456 printed assignments use 902 unique puzzles: individual puzzles still recur. Keep used packs aside for four nine-round games without reusing a card.
 
-Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 192 pages on 96 A4 duplex sheets. The full deck uses 144 sheets. Sort by the prominent SADA / SET number, then block and card slot.
+Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 96 pages on 48 duplex sheets of 320 × 450 mm stock. The full deck uses 72 sheets. Sort by the prominent SADA / SET number, then block and card slot.
 
 ## Fit and central-bed revision (2026-10-31)
 

@@ -39,10 +39,10 @@ The version 0.2 production build passes 20 automated tests and the expanded brow
 - Accept any legal full arrangement, rather than requiring the saved witness.
 - Show an explicit unknown-code state with no unrelated board, including after Back/Forward navigation.
 - Restore tabs and selected codes through browser history; hide a revealed solution when reselecting a challenge.
-- Print through the browser menu before using the in-app print action; preserve the 15 mm grid and 30 mm calibration reference.
+- Print through the browser menu before using the in-app print action; preserve the 20 mm grid and the 40 mm calibration reference in the sheet margin.
 - Keep both numbered solution layers usable when a 3D context is unavailable.
 - Preserve the meaning of all 96 published codes and every numbered physical shape, and reject incompatible catalogue regeneration before writing files.
-- Keep both bilingual rulebooks at three A4 pages, and eight-player round output at eight A4 pages.
+- Keep both bilingual rulebooks at three A4 pages, and eight-player round output at two four-card press sheets.
 
 The browser suite supports a live deployment with `WONGO_BASE_URL=https://wongo.duras.me npm run test:browser`. GitHub CI now runs browser checks and regeneration checks in addition to unit tests and the production build.
 

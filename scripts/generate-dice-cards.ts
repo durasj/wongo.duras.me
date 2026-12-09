@@ -98,7 +98,7 @@ for(const pack of packs)for(const difficulty of ['easy','hard'])for(let die=0;di
  for(const card of selected)for(const id of lookup.get(card.codes[die])!.pieceIds)counts.set(id,(counts.get(id)??0)+1);
  for(const p of pieces)if((counts.get(p.id)??0)>(which==='all'?p.quantity8:p.quantity4))throw Error('D6 inventory overflow.');
 }
-const output={schemaVersion:1,unitMm:20,dieSides:6,packCount:packs.length,cardsPerPack:8,doubleSidedCards:packs.length*8,a4Sheets:packs.length*4,alternatives:witnesses,uniquePuzzles:new Set(packs.flatMap(p=>p.cards.flatMap(c=>c.codes))).size,independentlySolved:independent,commonDie:true,commonDifficulty:true,packs};
+const output={schemaVersion:1,unitMm:20,dieSides:6,packCount:packs.length,cardsPerPack:8,doubleSidedCards:packs.length*8,pressSheets:packs.length*2,alternatives:witnesses,uniquePuzzles:new Set(packs.flatMap(p=>p.cards.flatMap(c=>c.codes))).size,independentlySolved:independent,commonDie:true,commonDifficulty:true,packs};
 const target=new URL('../src/data/dice-cards.json',import.meta.url);
 // Once printed, card IDs and their roll mappings are stable, like puzzle codes.
 try{const previous=JSON.parse(readFileSync(target,'utf8'));if(previous.schemaVersion===output.schemaVersion&&(previous.packCount>output.packCount||JSON.stringify(previous.packs)!==JSON.stringify(output.packs.slice(0,previous.packCount))))throw Error('Published D6 cards changed. Append new packs without replacing printed mappings.');}catch(error){if(!(error instanceof Error&&'code' in error&&error.code==='ENOENT'))throw error;}

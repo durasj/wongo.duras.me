@@ -98,9 +98,9 @@ Puzzle challenges are generated for Wongo rather than reproducing the commercial
 
 ## Physical game: A5 D6 cards and chamfered pieces
 
-`/downloads/puzzles/wongo-d6-20mm.pdf` and its bilingual `.html` companion contain **288 double-sided A5 cards in 36 numbered eight-card packs**: 288 printed pages on **144 A4 sheets**. Each side has one footprint and six distinct die-selected piece lists. There are 3,456 assignments drawn from **902 distinct verified puzzles**. The original 1,000-puzzle catalogue remains available in the app and `/downloads/puzzles/wongo-20mm-duplex.pdf`.
+`/downloads/puzzles/wongo-d6-20mm.pdf` and its Slovak `.html` companion contain **288 double-sided A5 cards in 36 numbered eight-card packs**: 144 printed pages on **72 duplex sheets**. Each side has one footprint and six distinct die-selected piece lists. There are 3,456 assignments drawn from **902 distinct verified puzzles**. The original 1,000-puzzle catalogue remains available in the app and `/downloads/puzzles/wongo-20mm-duplex.pdf`.
 
-Print A4 landscape, actual size, duplex **flip on the short edge**; measure the 40 mm mark before cutting. Use one common difficulty and one shared die roll. For 2–4 players take cards only from one four-card block; for 5–8 use one eight-card pack and 80 pieces. Do not independently mix packs, blocks or difficulty sides. Every common roll and player count is inventory-checked. Printed footprints may be properly rotated relative to the original puzzle code; no code meaning changes.
+Print one PDF page per side on 250 gsm, 320 × 450 mm stock in portrait at actual size, duplex **flip on the long edge**. Measure the 40 mm guide in the waste and cut to the exterior marks. Use one common difficulty and one shared die roll. For 2–4 players take cards only from one four-card block; for 5–8 use one eight-card pack and 80 pieces. Do not independently mix packs, blocks or difficulty sides. Every common roll and player count is inventory-checked. Printed footprints may be properly rotated relative to the original puzzle code; no code meaning changes.
 
 `/downloads/bambu/wongo-20mm-P1S-print-kit.zip` contains four colour-separated P1S projects. Each voxel has a **0.5 mm 45-degree chamfer**, exposing shallow seam grooves while preserving the 20 mm pitch, occupied cells and chirality. The default is a 0.4 mm nozzle, 0.1 mm layers, 3 walls, 0.8 mm top/bottom and **5% gyroid**. The filament profile is Generic PLA-derived; use a calibrated Flashforge Matte profile if available and print a fit sample first.
 
@@ -110,7 +110,7 @@ Run `npm run generate:print-kit` to regenerate meshes, D6 data, plates, print-ki
 
 The expanded deck adds 547 verified `WD6` puzzles; the online library now contains 1,547 puzzles including the unchanged original 1,000 `W3` entries. Sets 01–12 and every existing code retain their meanings. New sets 13–36 add different six-choice card faces, with usage balancing to reduce repeated individual puzzles. The 3,456 printed assignments use 902 unique puzzles: individual puzzles still recur. Keep used packs aside for four nine-round games without reusing a card.
 
-Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 192 pages on 96 A4 duplex sheets. The full deck uses 144 sheets. Sort by the prominent SADA / SET number, then block and card slot.
+Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 96 pages on 48 duplex sheets of 320 × 450 mm stock. The full deck uses 72 sheets. Sort by the prominent SADA / SET number, then block and card slot.
 
 ## Fit and central-bed revision (2026-10-31)
 

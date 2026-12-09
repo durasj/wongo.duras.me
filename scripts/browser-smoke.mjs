@@ -158,8 +158,9 @@ try {
   await page.getByRole('button', { name: 'Print puzzle', exact: true }).click();
   await page.emulateMedia({ media: 'print' });
   await page.locator('.print-card').waitFor({ state: 'visible' });
-  const calibration = await page.locator('.calibration span').evaluate(el => el.getBoundingClientRect().width);
-  assert.ok(Math.abs(calibration - 30 * 96 / 25.4) < 0.1, '30mm calibration reference has incorrect size');
+  const marks = page.locator('.print-sheet > .press-marks');
+  assert.equal(await marks.count(),1);
+  assert.ok(await marks.evaluate(img => img.complete && img.naturalWidth > 0),'Load the external sheet guides');
   const cell = await page.locator('.print-board .footprint rect').first().evaluate(el => el.getBoundingClientRect().width);
   assert.ok(Math.abs(cell - 20 * 96 / 25.4) < 0.1, 'Printed puzzle cell is not 20 mm');
   assert.equal(await page.locator('.print-solution').count(), 0);
@@ -195,6 +196,7 @@ try {
   assert.notDeepEqual(await page.locator('.assignment .code-label').allTextContents(), codes);
   await page.getByRole('button', { name: 'Print this round', exact: true }).click();
   assert.equal(await page.locator('.print-card').count(), 8);
+  assert.equal(await page.locator('.print-sheet').count(), 2);
   await page.emulateMedia({ media: 'print' });
   await page.pdf({ path: 'test-results/eight-player-round.pdf', preferCSSPageSize: true, printBackground: true });
   await page.emulateMedia({ media: 'screen' });
