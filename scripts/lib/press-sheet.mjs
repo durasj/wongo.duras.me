@@ -1,31 +1,34 @@
-// Portrait stock, two columns of upright A5 cards, duplex about the long edge.
+// Portrait stock, two columns of landscape A6 cards, duplex about the long edge.
 export const stock = { width: 320, height: 450, weight: 250 };
 export const cardWidth = 148;
-export const cardHeight = 210;
+export const cardHeight = 105;
+
+export const cardsPerPage = 8;
 
 export function duplexPages(fronts, backs) {
-  if (fronts.length !== backs.length || fronts.length % 4) {
-    throw new Error('Expected complete sheets of four matching front and back faces.');
+  if (fronts.length !== backs.length || fronts.length % 2) {
+    throw new Error('Expected complete two-card rows of matching front and back faces.');
   }
   const pages = [];
-  for (let i = 0; i < fronts.length; i += 4) {
-    pages.push(fronts.slice(i, i + 4));
-    pages.push([backs[i + 1], backs[i], backs[i + 3], backs[i + 2]]);
+  for (let i = 0; i < fronts.length; i += cardsPerPage) {
+    const front = fronts.slice(i, i + cardsPerPage);
+    pages.push(front, front.map((_, slot) => backs[i + (slot ^ 1)]));
   }
   return pages;
 }
 
 export function sheetGeometry(stock) {
   const left = (stock.width - 2 * cardWidth) / 2;
-  const top = (stock.height - 2 * cardHeight) / 2;
+  const top = (stock.height - 4 * cardHeight) / 2;
   const right = stock.width - left;
   const bottom = stock.height - top;
   const cuts = [];
-  // Paired ticks on opposite waste strips also identify the two common cuts.
+  // Keep guides for all shared cuts in the waste strips.
   for (const x of [left, left + cardWidth, right]) {
     cuts.push([x, top - 7, x, top - 2], [x, bottom + 2, x, bottom + 7]);
   }
-  for (const y of [top, top + cardHeight, bottom]) {
+  for (let row = 0; row <= 4; row++) {
+    const y = top + row * cardHeight;
     cuts.push([left - 7, y, left - 2, y], [right + 2, y, right + 7, y]);
   }
   const x = stock.width / 2 - 60;

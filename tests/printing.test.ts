@@ -44,7 +44,7 @@ test('20 mm meshes and full colour plates agree with the shared physical invento
 });
 test('duplex cards contain each published code once, with correctly paired physical backs',()=>{
  const m=json('public/downloads/puzzles/manifest.json');
- assert.equal(m.unitMm,20);assert.equal(m.pages,250);assert.equal(m.sheets,125);
+ assert.equal(m.unitMm,20);assert.equal(m.pages,126);assert.equal(m.sheets,63);
  assert.equal(m.duplex,'long-edge');
  const codes=m.layout.flatMap((p:{codes:string[]})=>p.codes);
  assert.deepEqual([...codes].sort(),puzzles.map(p=>p.code).sort());
@@ -52,7 +52,7 @@ test('duplex cards contain each published code once, with correctly paired physi
  for(let i=0;i<m.layout.length;i+=2){
   const f=m.layout[i],b=m.layout[i+1];
   assert.equal(f.side,'front');assert.equal(b.side,'back');
-  assert.deepEqual(f.codes.map((c:string)=>c.replace('-E-','-H-')),[b.codes[1],b.codes[0],b.codes[3],b.codes[2]]);
+  assert.deepEqual(f.codes.map((c:string)=>c.replace('-E-','-H-')),b.codes.flatMap((_:string,j:number)=>j%2===0?[b.codes[j+1],b.codes[j]]:[]));
  }
  for(const p of puzzles){
   assert.ok((Math.max(...p.footprint.map(c=>c[0]))+1)*20<=100);
@@ -60,32 +60,32 @@ test('duplex cards contain each published code once, with correctly paired physi
  }
  const pdf=readFileSync(new URL('../public/downloads/puzzles/wongo-20mm-duplex.pdf',import.meta.url),'utf8');
  assert.ok(pdf.startsWith('%PDF-1.7'));
- assert.equal((pdf.match(/\/Type \/Page \/Parent/g)??[]).length,250);
+ assert.equal((pdf.match(/\/Type \/Page \/Parent/g)??[]).length,126);
  const xref=Number(pdf.match(/startxref\n(\d+)/)?.[1]);assert.equal(pdf.slice(xref,xref+4),'xref');
  assert.ok(pdf.endsWith('%%EOF\n'));
 });
 
 test('all D6 sheets put the same pack and slot behind each front on long-edge duplex',()=>{
  const deck=json('public/downloads/puzzles/d6-manifest.json');
- assert.deepEqual(deck.cardMm,[148,210]);
+ assert.deepEqual(deck.cardMm,[148,105]);
  assert.deepEqual(deck.stock,{width:320,height:450,weight:250});
- assert.equal(deck.sheets,72);
- assert.equal(deck.pageLayout.length,144);
+ assert.equal(deck.sheets,36);
+ assert.equal(deck.pageLayout.length,72);
  for(let i=0;i<deck.pageLayout.length;i+=2){
   const front=deck.pageLayout[i].ids,back=deck.pageLayout[i+1].ids;
-  assert.equal(front.length,4);
-  assert.deepEqual([back[1],back[0],back[3],back[2]],front.map((id:string)=>id.replace(/-E$/,'-H')));
+  assert.equal(front.length,8);
+  assert.deepEqual([back[1],back[0],back[3],back[2],back[5],back[4],back[7],back[6]],front.map((id:string)=>id.replace(/-E$/,'-H')));
  }
 });
 
-test('sheet marks stay in the waste and identify all six cuts at actual size',()=>{
+test('sheet marks stay in the waste and identify all eight cuts at actual size',()=>{
  const svg=readFileSync(new URL('../public/downloads/puzzles/press-marks.svg',import.meta.url),'utf8');
  const segments=[...svg.matchAll(/M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g)].map(m=>m.slice(1).map(Number));
- assert.equal(segments.length,15);
+ assert.equal(segments.length,19);
  for(const [x,y,a,b] of segments){
   assert.ok(Math.max(x,a)<12 || Math.min(x,a)>308 || Math.max(y,b)<15 || Math.min(y,b)>435);
  }
  for(const x of [12,160,308]) for(const y of [8,437]) assert.ok(segments.some(([a,b,c,d])=>a===x && c===x && b===y && d===y+5));
- for(const y of [15,225,435]) for(const x of [5,310]) assert.ok(segments.some(([a,b,c,d])=>a===x && c===x+5 && b===y && d===y));
+ for(const y of [15,120,225,330,435]) for(const x of [5,310]) assert.ok(segments.some(([a,b,c,d])=>a===x && c===x+5 && b===y && d===y));
  assert.ok(segments.some(([x,y,a,b])=>(a-x===40) && b===y));
 });
