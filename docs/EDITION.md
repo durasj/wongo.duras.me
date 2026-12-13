@@ -17,7 +17,7 @@ Both editions use four A4 pages in Slovak and English. The cover has the playing
 
 Both covers show the printable models from set 01, card 1, hard side, roll 6 (W3-H-033). `scripts/render-rulebook.py` imports the four STL files and applies only rotations and translations after conversion from millimetres. Both use the same perspective camera, left window light and oak shadow catcher. Each web introduction and rules page uses its own complete cover scene.
 
-The red 15 mm die shows six to match the example on page 3. The cover script places the burgundy pouch of gems and the red two-minute sand timer from `scripts/art/game-accessories.webp` on either side of the pieces.
+Three overlapping cards from set 01 sit between the pieces. The renderer reads the duplex positions from `d6-manifest.json` and crops the hard sides of cards 1–3 from `wongo-d6-20mm.pdf`. The top card and the red 15 mm die showing six match the example on page 3. The burgundy pouch of gems and the red two-minute sand timer come from `scripts/art/game-accessories.webp`.
 
 The Pat a Mat scene in `public/art/pat-a-mat.webp` adapts the supplied character reference for the family edition. The pair stand behind a workbench with a crooked birdhouse. Each tip has one speaker and one portrait from that scene. Pat explains setup and scoring. Mat explains the two layers.
 
@@ -42,7 +42,7 @@ Preserve the 16 shapes, physical dimensions, inventory counts, puzzle codes and 
 - Run `npm run export:rulebooks` to build the four HTML files from the two Markdown sources. Python 3 uses Node to read the shared card geometry and generate the diagrams. The comments in the Markdown mark columns and diagram positions.
 - Run `WONGO_CHROMIUM_PATH=/path/to/chromium npm run export:rulebook-pdfs` to regenerate the printable editions. Omit the variable for a normal Playwright Chromium installation. Set `WONGO_RULEBOOK_EDITION=tacustav-2026` for just the two Tačustav PDFs. The export checks page count and footer clearances.
 - Run `python3 scripts/export-qr-codes.py` only when QR links change. This requires the Python qrcode package. Local fonts in `public/fonts/` carry their OFL licences.
-- To update both covers, run `npm run generate:pieces` and then `bash scripts/render-tacustav-cover.sh`. Blender 4.3 and ImageMagick place the pieces and their shadows on the two workbenches in `scripts/art/`. The script also exports the two Pat a Mat portraits. Rebuild the PDFs afterwards.
+- To update both covers, use the checked-in print kit or regenerate it with `npm run generate:print-kit`. Run `bash scripts/render-tacustav-cover.sh` with Blender 4.3, Poppler (`pdftoppm`) and ImageMagick installed. The script also exports the two Pat a Mat portraits. Rebuild the rulebook PDFs afterwards.
 - Run `npm test`, `npm run build` and `npm run test:browser` with the same Chromium configuration. Verify the QR codes against the edition links above.
 
 ## Source-photo integrity

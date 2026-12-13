@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run after npm run generate:pieces. Requires Blender 4.3 and ImageMagick.
+# Run after npm run generate:print-kit. Requires Blender 4.3, pdftoppm and ImageMagick.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)

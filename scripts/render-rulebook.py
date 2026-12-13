@@ -1,11 +1,13 @@
-"""Render the pieces and die for set 01, card 1, hard, roll 6 with Blender 4.3.
-Run node scripts/export-pieces.mjs first, then bash scripts/render-tacustav-cover.sh
+"""Render the cards, pieces and die for set 01, card 1, hard, roll 6 with Blender 4.3.
+Run npm run generate:print-kit first, then bash scripts/render-tacustav-cover.sh
 to build both family covers with the same transparent workbench render.
 """
 import bpy
 import json
 import sys
 import math
+import subprocess
+from tempfile import TemporaryDirectory
 from mathutils import Vector, Matrix
 from pathlib import Path
 
@@ -135,16 +137,86 @@ def die(x,y,angle):
     body.rotation_euler.z=math.radians(angle)
     body.location=(x,y,half)
 
+def card_texture(press,face):
+    # Read the actual duplex slot, including the swapped columns on the back.
+    page=next(p for p in press['pageLayout'] if face['id'] in p['ids'])
+    row,col=divmod(page['ids'].index(face['id']),2)
+    w,h=press['cardMm']
+    left=(press['stock']['width']-2*w)/2+col*w
+    rows=press['cardsPerPage']//2
+    top=(press['stock']['height']-rows*h)/2+row*h
+    with TemporaryDirectory() as tmp:
+        # 254 dpi gives exactly 10 pixels per mm, excluding the press marks.
+        stem=Path(tmp)/face['id']
+        subprocess.run(['pdftoppm','-png','-singlefile','-f',str(page['page']),
+                        '-r','254','-x',str(round(10*left)),'-y',str(round(10*top)),
+                        '-W',str(10*w),'-H',str(10*h),
+                        folder.parent/'puzzles/wongo-d6-20mm.pdf',stem],check=True)
+        image=bpy.data.images.load(str(stem)+'.png')
+        image.pack()
+        return image
+
+def printed_card(press,face,layer,x,y,angle):
+    # Keep the card grid at the same physical scale as the STL models.
+    w,h=press['cardMm']
+    unit=press['unitMm']
+    thickness=.3/unit
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,(layer+.5)*thickness))
+    sheet=bpy.context.object
+    sheet.name=face['id']
+    sheet.dimensions=(w/unit,h/unit,thickness)
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    sheet.rotation_euler.z=math.radians(angle)
+    sheet.data.materials.append(material('Paper edge',(.66,.62,.56)))
+    front=material(face['id'],(1,1,1))
+    sheet.data.materials.append(front)
+    for poly in sheet.data.polygons:
+        if poly.normal.z>.99: poly.material_index=1
+    nodes=front.node_tree.nodes
+    link=front.node_tree.links.new
+    image=card_texture(press,face)
+    def sample(vector):
+        texture=nodes.new('ShaderNodeTexImage')
+        texture.image=image
+        texture.extension='EXTEND'
+        link(vector,texture.inputs['Vector'])
+        return texture.outputs['Color']
+
+    # Account for the spread of print ink on the thin grid lines at cover size.
+    coords=nodes.new('ShaderNodeTexCoord').outputs['Generated']
+    offset=nodes.new('ShaderNodeVectorMath')
+    offset.operation='ADD'
+    offset.inputs[1].default_value=(.17/w,.17/h,0)
+    link(coords,offset.inputs[0])
+    stroke=nodes.new('ShaderNodeMixRGB')
+    stroke.blend_type='DARKEN'
+    stroke.inputs[0].default_value=1
+    link(sample(coords),stroke.inputs[1])
+    link(sample(offset.outputs[0]),stroke.inputs[2])
+    # Separate the edges of the three overlapping sheets in small previews.
+    tint=nodes.new('ShaderNodeMixRGB')
+    tint.blend_type='MULTIPLY'
+    tint.inputs[0].default_value=1
+    tint.inputs[2].default_value=[(.56,.50,.44,1),(.73,.69,.65,1),(.92,.91,.89,1)][layer]
+    link(stroke.outputs[0],tint.inputs[1])
+    link(tint.outputs[0],nodes['Principled BSDF'].inputs['Base Color'])
+
 if workbench:
-    piece(4,-3.18,3.21,-21,True)
-    piece(6,2.55,3.87,141)
-    piece(10,-2.06,-2.42,132)
-    piece(15,2.44,-2.22,18,True)
-    die(5.05,-2.83,-50)
-    bpy.ops.object.camera_add(location=(0,-15.5,10.3))
+    press=json.loads((folder.parent/'puzzles/d6-manifest.json').read_text())
+    hard={f['slot']:f for f in press['packs'][0]['cards'] if f['difficulty']=='hard'}
+    assert hard[1]==card and press['unitMm']==models[0]['unitMm']
+    printed_card(press,hard[3],0,1.17,2.6,-8)
+    printed_card(press,hard[2],1,0.16,2.45,0)
+    printed_card(press,hard[1],2,-0.96,2.34,8)
+    piece(4,-5.58,6.83,-20,True)
+    piece(6,4.32,7.25,143)
+    piece(10,-2.65,-4.04,119)
+    piece(15,2.43,-4.03,18,True)
+    die(6.02,-2.62,-51)
+    bpy.ops.object.camera_add(location=(0,-15.5,11.3))
     cam=bpy.context.object
-    point(cam,(0,0,.67))
-    cam.data.lens=44
+    point(cam,(0,0,.78))
+    cam.data.lens=37
 else:
     piece(4,-2.1,1.97,-16,True)
     piece(6,1.80,2.0,155)
