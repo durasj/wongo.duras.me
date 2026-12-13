@@ -1,18 +1,18 @@
 [data-edition="tacustav-2026"]{--ink:#27211c;--accent:#312820;--pale:#f6f1e7}
-[data-edition="tacustav-2026"] .cover-heading{height:37mm;flex-direction:row;justify-content:space-between;gap:0}
+[data-edition="tacustav-2026"] .cover-heading{height:31mm;flex-direction:row;justify-content:space-between;gap:0}
 [data-edition="tacustav-2026"] h1{font-size:53pt}
 [data-edition="tacustav-2026"] .cover-heading>div{display:block;text-align:right}
 [data-edition="tacustav-2026"] .cover-heading>div span{display:block;padding:0;border:0;font-size:.83em}
-[data-edition="tacustav-2026"] .artwork{height:223mm}
+[data-edition="tacustav-2026"] .artwork{height:229mm}
 [data-edition="tacustav-2026"] .artwork img{position:absolute;height:auto;left:0}
-[data-edition="tacustav-2026"] .cover-art{top:-5.5%}
+[data-edition="tacustav-2026"] .cover-art{top:-2.74%}
 [data-edition="tacustav-2026"] .models{bottom:0;mask-image:linear-gradient(transparent 2.4%,#000 6.2%)}
 .axel-guide{padding:2.5mm 4mm;font-weight:550}
 .axel-guide strong{display:block;font-size:9pt;margin-bottom:.6mm}
 .crew-photo-crop{width:15.5mm;flex:none;position:relative;overflow:hidden;border-radius:50%;background:#fff}
 .crew-photo-crop img{position:absolute;height:auto}
 @media screen and (max-width:820px){
- [data-edition="tacustav-2026"] .cover-heading{height:19vw}
+ [data-edition="tacustav-2026"] .cover-heading{height:16.14vw}
  [data-edition="tacustav-2026"] h1{font-size:9vw}
- [data-edition="tacustav-2026"] .artwork{height:106.19vw}
+ [data-edition="tacustav-2026"] .artwork{height:109.05vw}
 }

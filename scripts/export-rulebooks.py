@@ -126,8 +126,8 @@ def cover(sk,special,edition,config,edition_name,title):
     alt='Dieliky 04, 06, 10 a 15 zo zadania W3-H-033.' if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033.'
     art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
     if special:
-        people=('Axel v prilbe medzi tromi mužmi a ženou. Všetci štyria majú prilby, tmavé okuliare a respirátory.'
-                if sk else 'Axel in a hard hat between three men and a woman, all four wearing hard hats, dark goggles and respirators.')
+        people=('Axel v bielej prilbe dohliada na partiu maliarov. Štyria ľudia v prilbách stoja chrbtom k nám a maľujú stenu vo farbách dielikov.'
+                if sk else 'Axel in a white hard hat supervises four painters in matching helmets. They face the wall and paint it in the colours of the puzzle pieces.')
         art=f'''<img class="cover-art" src="{config['artwork']}" alt="{people}">
         <img class="models" src="{EDITIONS['classic']['artwork']}" alt="{alt}">'''
     label=edition_name if special else ('Klasická edícia' if sk else 'Classic edition')
