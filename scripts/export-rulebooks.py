@@ -132,6 +132,8 @@ def cover(sk,special,edition,config,edition_name,title):
     if special:
         alt=('Na drevenom stole pred Axelom ležia dieliky 04, 06, 10 a 15 zo zadania W3-H-033. Axel má na prilbe nápis „STAVBYVEDÚCI“. Za ním štyria maliari maľujú stenu vo farbách dielikov.'
              if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033 rest on a wooden workbench in front of Axel. His hard hat reads “STAVBYVEDÚCI” (site foreman). Behind him, four painters paint the wall in the colours of the pieces.')
+    alt+=(' Vedľa dielikov je vrecúško s drahokamami, presýpacie hodiny a červená kocka so šestkou navrchu.'
+          if sk else 'Beside the pieces are a pouch of gems, a sand timer and a red die showing six.')
     art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
     family='Rodinná edícia' if sk else 'Family edition'
     subtitle='' if special else f' · {family}'

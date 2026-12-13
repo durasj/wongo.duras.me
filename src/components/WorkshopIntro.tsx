@@ -30,8 +30,8 @@ export function WorkshopIntro({edition, language, onStart, onRules}: {edition:Ed
       </div>
       {crew?<RealCrew language={language}/>:<figure className="workshop-portrait">
         <img src={config.artwork} width="2480" height="2704"
-          alt={sk?'Pat a Mat stoja za stolom so štyrmi dielikmi a krivou vtáčou búdkou.'
-            :'Pat and Mat stand behind a workbench with four puzzle pieces and a crooked birdhouse.'}/>
+          alt={sk?'Pat a Mat pri krivej vtáčej búdke. Na stole sú štyri dieliky, vrecúško s drahokamami, presýpacie hodiny a kocka.'
+            :'Pat and Mat beside a crooked birdhouse. The workbench holds four puzzle pieces, a pouch of gems, a sand timer and a die.'}/>
       </figure>}
     </div>
   </section>;
