@@ -12,3 +12,12 @@ blender -b -t 6 --python-exit-code 1 -P scripts/render-rulebook.py -- "$work/pie
 convert scripts/art/tacustav-workbench.webp -resize '2480x2704!' \
     "$work/pieces.webp" -gravity South -geometry +0+176 -compose Over -composite \
     -quality 94 public/art/tacustav-construction.webp
+
+# Place the same pieces in front of Pat and Mat, clear of the birdhouse.
+convert scripts/art/pat-a-mat-workbench.webp -resize '2480x2704!' \
+    "$work/pieces.webp" -gravity South -geometry +0+72 -compose Over -composite \
+    -quality 94 public/art/pat-a-mat.webp
+
+# Export the two small portraits used in the tips from the same workshop.
+convert scripts/art/pat-a-mat-workbench.webp -resize '1254x1254!' -crop 330x330+170+50 +repage -quality 95 public/art/pat.jpg
+convert scripts/art/pat-a-mat-workbench.webp -resize '1254x1254!' -crop 330x330+847+45 +repage -quality 95 public/art/mat.jpg

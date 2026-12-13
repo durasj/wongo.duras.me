@@ -37,9 +37,20 @@ def columns(s,kind=''):
     left,right=s.split('<!-- column -->')
     return f'<div class="columns {kind}"><div>{md(left)}</div><div>{md(right)}</div></div>'
 
-def guide(tip,sk,special):
+def ruler(special):
+    if special:
+        return ''
+    # Explicit vector ticks stay crisp on paper and in the PDF viewer.
+    marks=''.join(f'M{x} 3V{1 if x%10==0 else 2}' for x in range(0,210,2))
+    return f'<svg class="ruler" viewBox="0 0 210 3" preserveAspectRatio="none" aria-hidden="true"><path d="{marks}" stroke="currentColor" stroke-width=".2"/></svg>'
+
+def guide(tip,sk,special,page):
     if not special:
-        return '<aside class="guide">'+inline(tip)+'</aside>'
+        names={2:['Pat'],3:['Mat'],4:['Pat','Mat']}[page]
+        label=(' a ' if sk else ' and ').join(names)
+        photos=''.join(f'<img src="/art/{n.lower()}.jpg" alt="">' for n in names)
+        return f'''<aside class="guide duo-guide"><div class="duo-faces">{photos}</div>
+        <div><strong>{label}</strong><p>{inline(tip)}</p></div></aside>'''
     name='Axel, stavbyvedúci' if sk else 'Axel, site foreman'
     return f'''<aside class="guide axel-guide"><div class="crew-photo-crop">
     <img alt="" src="/art/tacustav/axel-stavbyveduci.jpg"></div>
@@ -98,7 +109,7 @@ def gems(sk):
 def sheet(source,page,sk,special,edition_name):
     title,rest=source.strip().split('\n',1)
     rest,tip=rest.strip().rsplit('\n> ',1)
-    note=guide(tip,sk,special)
+    note=guide(tip,sk,special,page)
     if page==2:
         box,counts=rest.split('## ',1)
         body=columns(box,'box')+md('## '+counts.split('<!-- inventory -->')[0])+inventory(sk)+note
@@ -111,22 +122,24 @@ def sheet(source,page,sk,special,edition_name):
         calc=f'<div class="calc">{gem("red")} 4 <i>+</i> {gem("blue")} 3 <i>=</i> {total}</div>'
         body=gems(sk)+columns(rewards,'scoring')+f'<div class="score">{note}{calc}</div>'
     section='Pravidlá hry' if sk else 'Game rules'
-    return f'''<section class="sheet page-{page}"><div class="brand"><b>{edition_name}</b><span>{section}</span></div>
+    return f'''<section class="sheet page-{page}"><div class="brand"><b>{edition_name}</b><span>{section}</span>{ruler(special)}</div>
     <h2>{html.escape(title.removeprefix('# '))}</h2>{body}
     <footer class="folio"><span>wongo.duras.me</span><b>{page} / 4</b></footer></section>'''
 
 def cover(sk,special,edition,config,edition_name,title):
     specs='2–8 hráčov · 30+ minút · 9 kôl · 10+' if sk else '2–8 players · 30+ minutes · 9 rounds · Ages 10+'
     link='Riešenia' if sk else 'Solutions'
-    alt='Dieliky 04, 06, 10 a 15 zo zadania W3-H-033.' if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033.'
+    alt=('Pat a Mat pri krivej vtáčej búdke. Na stole pred nimi ležia dieliky 04, 06, 10 a 15 zo zadania W3-H-033.'
+         if sk else 'Pat and Mat with a crooked birdhouse. Pieces 04, 06, 10 and 15 from W3-H-033 rest on the workbench in front of them.')
     if special:
         alt=('Na drevenom stole pred Axelom ležia dieliky 04, 06, 10 a 15 zo zadania W3-H-033. Axel má na prilbe nápis „STAVBYVEDÚCI“. Za ním štyria maliari maľujú stenu vo farbách dielikov.'
              if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033 rest on a wooden workbench in front of Axel. His hard hat reads “STAVBYVEDÚCI” (site foreman). Behind him, four painters paint the wall in the colours of the pieces.')
     art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
-    label=edition_name if special else ('Klasická edícia' if sk else 'Classic edition')
+    family='Rodinná edícia' if sk else 'Family edition'
+    subtitle='' if special else f' · {family}'
     return f'''<section class="rulebook-cover" aria-label="{title}">
     <header class="cover-heading"><h1>WONGO<span>3D</span></h1>
-    <div><b>{title}</b><span>{label}</span></div></header>
+    <div><b>{title}</b>{subtitle}<span>{edition_name}</span></div>{ruler(special)}</header>
     <div class="artwork">{art}</div>
     <div class="cover-bottom"><div class="cover-specs">{specs}</div>
     <a class="cover-access" href="{config['url']}"><div><b>{link}</b>wongo.duras.me</div>
@@ -134,7 +147,8 @@ def cover(sk,special,edition,config,edition_name,title):
 
 for edition,config in EDITIONS.items():
     special = edition=='tacustav-2026'
-    css = CSS + (read('scripts/tacustav-rulebook-style.css') if special else '')
+    style = 'tacustav' if special else edition
+    css = CSS + read(f'scripts/{style}-rulebook-style.css')
     destination=ROOT/'public'/config['rulesPath'].lstrip('/')
     destination.mkdir(parents=True,exist_ok=True)
     for lang in ['sk','en']:
@@ -142,7 +156,7 @@ for edition,config in EDITIONS.items():
         title,back,download,print_label=(
             ('Pravidlá hry','Späť na Wongo','Stiahnuť PDF','Vytlačiť') if sk else
             ('Game rules','Back to Wongo','Download PDF','Print'))
-        name='Tačustav 2026' if special else 'Wongo 3D'
+        name=html.escape(config['label'])
         pages=read(f'docs/rulebook-{lang}.md').split('\n---\n')
         assert len(pages)==3
         body=cover(sk,special,edition,config,name,title)

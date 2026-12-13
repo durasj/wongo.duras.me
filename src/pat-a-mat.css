@@ -1,0 +1,39 @@
+/* A light workbench, ivory paper and a folding rule. */
+:root[data-edition="pat-a-mat"]{
+  --site-display:'Oswald Variable',sans-serif;
+  --site-line:#d8d8c8;
+  --ink:#203735;
+  --cream:#fffcf4;
+}
+[data-edition="pat-a-mat"] .sidebar{background:color-mix(in srgb,var(--filament-green) 28%,var(--cream));border-color:var(--site-line)}
+[data-edition="pat-a-mat"] .edition-label{font:600 12px/1.3 var(--site-display);text-transform:uppercase;letter-spacing:1.6px}
+[data-edition="pat-a-mat"] .nav-item,[data-edition="pat-a-mat"] .sidebar-label,[data-edition="pat-a-mat"] .sidebar-bottom :is(p,span){color:#415650}
+[data-edition="pat-a-mat"] .nav-item.active{color:var(--ink);background:var(--filament-yellow);font-weight:700}
+[data-edition="pat-a-mat"] .active-dot{background:var(--ink)}
+[data-edition="pat-a-mat"] .topbar{background:var(--cream);border-color:var(--site-line)}
+[data-edition="pat-a-mat"] .edition-banner,.workshop-kicker{display:flex;align-items:center;gap:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;font-size:12px;color:var(--ink);border:0;padding:0}
+[data-edition="pat-a-mat"] .edition-banner span{font:650 17px/1.4 var(--site-display)}
+.workshop-kicker::before,[data-edition="pat-a-mat"] .edition-banner::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--filament-red);box-shadow:-18px 0 var(--filament-yellow);margin-left:18px}
+[data-edition="pat-a-mat"] .workshop-intro{margin-bottom:36px}
+[data-edition="pat-a-mat"] .workshop-intro::after{
+  content:"";display:block;height:11px;margin-top:32px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 40px) bottom/100% 7px no-repeat,
+             repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 8px) bottom/100% 4px no-repeat,
+             var(--filament-yellow);
+}
+[data-edition="pat-a-mat"] .workshop-copy h1{font:700 clamp(52px,7vw,107px)/1.15 var(--site-display);text-transform:none;transform:none;letter-spacing:-.03em;margin:12px 0 20px}
+.workshop-motto{font:700 clamp(17px,1.7vw,26px)/1.4 'Manrope Variable',sans-serif;letter-spacing:-.035em;background:linear-gradient(transparent 62%,var(--filament-yellow) 62% 95%,transparent 95%)}
+[data-edition="pat-a-mat"] .workshop-portrait{border:0;border-radius:14px;box-shadow:0 6px 15px #20373518}
+[data-edition="pat-a-mat"] .page-intro :is(h1,h2){font:640 clamp(29px,3vw,42px)/1.2 var(--site-display);letter-spacing:-.025em}
+[data-edition="pat-a-mat"] .page-intro p{font-size:15px;color:#415650}
+.duo-faces{display:flex;flex:none}
+.web-rules .duo-faces img+img{margin-left:-13px;box-shadow:0 0 0 3px #fffcf3}
+.web-rules .page-3 .duo-guide{border-color:var(--filament-red)}
+@media (max-width:680px){
+  [data-edition="pat-a-mat"] .workshop-copy h1{font-size:clamp(50px,14vw,74px);margin:7px 0 12px}
+  [data-edition="pat-a-mat"] .workshop-lead{margin-top:16px}
+  [data-edition="pat-a-mat"] .workshop-hero{gap:8px}
+  .workshop-kicker{font-size:11px}
+  .web-rules .score .duo-faces{flex-direction:column}
+  .web-rules .score .duo-faces img+img{margin:-8px 0 0}
+}

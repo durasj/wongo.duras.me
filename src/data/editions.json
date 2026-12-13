@@ -1,12 +1,14 @@
 {
-  "classic": {
-    "name": "Wongo 3D",
+  "pat-a-mat": {
+    "name": "Wongo 3D – Pat a Mat",
+    "label": "Pat a Mat",
     "rulesPath": "/downloads",
-    "artwork": "/art/wongo-classic.webp",
-    "url": "https://wongo.duras.me/?edition=classic"
+    "artwork": "/art/pat-a-mat.webp",
+    "url": "https://wongo.duras.me/?edition=pat-a-mat"
   },
   "tacustav-2026": {
     "name": "Wongo – Tačustav edition 2026",
+    "label": "Tačustav 2026",
     "rulesPath": "/downloads/tacustav",
     "artwork": "/art/tacustav-construction.webp",
     "url": "https://wongo.duras.me/?edition=tacustav-2026"

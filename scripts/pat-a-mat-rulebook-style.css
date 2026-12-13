@@ -1,0 +1,26 @@
+
+/* The folding ruler on the cover also marks the three interior headings. */
+[data-edition="pat-a-mat"]{--ink:#203735;--accent:var(--ink);--pale:#f8f2e5}
+.cover-heading{height:31mm;flex-direction:row;justify-content:space-between;gap:0;position:relative;padding-bottom:2.5mm}
+.ruler{position:absolute;bottom:0;left:0;height:2.7mm;width:100%;background:var(--filament-yellow)}
+h1{font-size:51pt}
+.cover-heading>div{display:block;text-align:right;font-size:10pt;font-weight:650}
+.cover-heading>div span{display:block;padding:0;border:0;color:var(--ink);font:700 29pt/1.26 Oswald,sans-serif}
+.cover-heading>div span::before{content:"";display:inline-block;width:.27em;aspect-ratio:1;border-radius:50%;background:var(--filament-red);box-shadow:-.4em 0 var(--filament-yellow);margin-right:.25em;vertical-align:.24em}
+.artwork{height:229mm}
+.brand{position:relative;border:0;padding-bottom:4mm}
+.brand .ruler{height:1.75mm}
+.duo-guide{padding:2.5mm 4mm;font-weight:550}
+.duo-guide strong{display:block;font-size:9pt;margin-bottom:.6mm}
+.duo-faces{display:flex;flex:none}
+.duo-faces img{width:20mm;height:20mm;border-radius:50%}
+.duo-faces img+img{margin-left:-3mm;box-shadow:0 0 0 .6mm #faf4e3}
+.page-3 .duo-guide{border-color:var(--filament-red)}
+@media screen and (max-width:820px){
+ .cover-heading{height:17.5vw;padding-bottom:1.5vw}
+ .cover-heading .ruler{height:1.5vw}
+ h1{font-size:9.5vw}
+ .cover-heading>div{font-size:2.42vw}
+ .cover-heading>div span{font-size:6.3vw}
+ .artwork{height:109.05vw}
+}

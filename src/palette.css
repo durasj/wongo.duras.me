@@ -42,13 +42,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.p
 .edition-switch{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;text-transform:none;letter-spacing:0}
 .edition-switch>span{font-size:9px;text-transform:uppercase;letter-spacing:1px}
 .edition-switch select{padding:9px 24px 9px 9px;width:100%;font-size:11px;background:#fffdf7;color:#22221f;border:1px solid var(--line);border-radius:3px}
-[data-edition="classic"] .brand-home{padding:0;text-align:left}
-[data-edition="classic"] .rulebook-card{position:relative;isolation:isolate;overflow:hidden;border-color:var(--line);background:#f6f3e9;min-height:380px}
-[data-edition="classic"] .rulebook-card .rulebook-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.65}
-[data-edition="classic"] .rulebook-card>span{color:#22221f;font-weight:700}
-[data-edition="classic"] .rulebook-card>div{color:#22221f;margin-top:auto;padding-top:200px;gap:5px}
-[data-edition="classic"] .rulebook-card h2{font-size:22px;color:#22221f}
-[data-edition="classic"] .rulebook-card footer{color:var(--filament-blue);border-color:#22221f44;background:#fffdf7dd;padding:12px 8px;margin:0 -8px -8px}
-[data-edition="classic"] .rulebook-card-wordmark{font-family:'Manrope Variable',sans-serif;font-size:35px;color:var(--filament-blue)}
 
 .sidebar{overflow-y:auto}

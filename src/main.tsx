@@ -8,6 +8,7 @@ import './styles.css';
 import './palette.css';
 import './tacustav.css';
 import './crew.css';
+import './pat-a-mat.css';
 import { readEdition } from './lib/editions';
 import { filamentPalette } from './lib/pieces';
 

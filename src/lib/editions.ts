@@ -1,13 +1,18 @@
 import configuration from '../data/editions.json';
-export type EditionId = 'classic' | 'tacustav-2026';
+export type EditionId = keyof typeof configuration;
 export const EDITION_STORAGE_KEY = 'wongo-edition';
 export const editions = configuration;
+
+function editionId(value: string | null): EditionId | undefined {
+  // Existing QR codes and saved preferences used the old name.
+  if (value === 'classic') return 'pat-a-mat';
+  if (value === 'pat-a-mat' || value === 'tacustav-2026') return value;
+}
 
 /** Explicit QR/link choice wins. No timestamp or expiry is stored. */
 export function resolveEdition(search: string, stored: string | null): EditionId {
   const requested = new URLSearchParams(search).get('edition');
-  if (requested === 'classic' || requested === 'tacustav-2026') return requested;
-  return stored === 'tacustav-2026' ? stored : 'classic';
+  return editionId(requested) ?? editionId(stored) ?? 'pat-a-mat';
 }
 
 export function readEdition(): EditionId {

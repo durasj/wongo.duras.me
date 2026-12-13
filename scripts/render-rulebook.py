@@ -1,7 +1,6 @@
 """Render the loose pieces for set 01, card 1, hard, roll 6 with Blender 4.3.
-Run node scripts/export-pieces.mjs first, then
-blender -b -t 6 -P scripts/render-rulebook.py -- public/art/wongo-classic.webp
-For Tačustav run bash scripts/render-tacustav-cover.sh instead.
+Run node scripts/export-pieces.mjs first, then bash scripts/render-tacustav-cover.sh
+to build both family covers with the same transparent workbench render.
 """
 import bpy
 import json

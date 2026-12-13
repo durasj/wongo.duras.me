@@ -97,7 +97,7 @@ try {
   page.on('requestfailed', request => failures.push(`${request.url()}: ${request.failure()?.errorText}`));
   const origin = remoteOrigin ? new URL(remoteOrigin).origin : 'http://127.0.0.1:5182';
   await page.goto(origin);
-  await page.getByRole('heading', { name: 'Good things fit together.' }).waitFor();
+  await page.getByRole('heading', { name: 'Pat a Mat', exact:true }).waitFor();
   await page.locator('canvas').waitFor();
   // Decorative swatches must match the physical filament groups, too.
   const expectedPalette = [1,5,9,13].map(id => pieces.find(piece => piece.id === id).hex);
@@ -107,14 +107,13 @@ try {
     assert.deepEqual(actual, expected, `${selector} differs from the purchased filament palette`);
   }
 
-  const isTacustav = await page.locator('.app-shell[data-edition="tacustav-2026"]').count() > 0;
-  if (isTacustav) {
-  await assertCrew(page);
-    assert.equal(await page.locator('.workshop-intro').count(),1,'Edition intro is missing');
-  await page.screenshot({path:'test-results/tacustav-intro-desktop.png'});
-    await page.locator('.workshop-actions .primary-button').click();
-    assert.equal(await page.locator('.workshop-intro').count(),0,'Start building must take the player to the puzzle');
-  }
+  assert.deepEqual(await page.locator('.edition-switch option').allTextContents(),['Pat a Mat','Tačustav 2026']);
+  const workshop=page.locator('.workshop-portrait img');
+  assert.equal(await workshop.getAttribute('src'),editions['pat-a-mat'].artwork);
+  await workshop.evaluate(img=>img.decode());
+  await page.screenshot({path:'test-results/pat-a-mat-intro-desktop.png'});
+  await page.locator('.workshop-actions .primary-button').click();
+  assert.equal(await page.locator('.workshop-intro').count(),0,'Start building must take the player to the puzzle');
   if(catalogue.length>24){
     const firstCode=await page.locator('.puzzle-card .card-header').first().innerText();
     await page.getByRole('button',{name:'Next',exact:true}).click();
@@ -246,19 +245,23 @@ try {
   assert.ok(await fallbackPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Mobile practice layout overflows horizontally');
   await fallbackPage.close();
 
-  if (isTacustav) {
-    await page.setViewportSize({width:390,height:844});
-    await page.goto(origin);
-  await assertCrew(page);
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Edition intro overflows mobile width');
-    await page.screenshot({path:'test-results/tacustav-intro-mobile.png',fullPage:true});
-    await page.locator('.site-rules-link').click();
-    await page.locator('.manual-open').first().waitFor();
-    await page.screenshot({path:'test-results/tacustav-rules-mobile.png',fullPage:true});
-    await page.getByRole('button',{name:'Open menu',exact:true}).click();
-    await page.locator('.brand-home').click();
-    await page.locator('.workshop-intro').waitFor();
-  }
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(origin+'/?edition=pat-a-mat');
+  await page.locator('.language button').last().click();
+  await page.getByText('Dvakrát meraj, raz skladaj!',{exact:true}).waitFor();
+  await workshop.evaluate(img=>img.decode());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Edition intro overflows mobile width');
+  await page.screenshot({path:'test-results/pat-a-mat-intro-mobile.png'});
+  await page.locator('.site-rules-link').click();
+  await page.locator('.manual-open').first().waitFor();
+  assert.equal(await page.locator('.manual-art').getAttribute('src'),editions['pat-a-mat'].artwork);
+  assert.equal(await page.locator('.manual-links a[download]').first().getAttribute('href'),'/downloads/rulebook-sk.pdf');
+  assert.equal(await page.locator('.axel-guide').count(),0);
+  assert.deepEqual(await page.locator('.duo-guide strong').allTextContents(),['Pat','Mat','Pat a Mat']);
+  await page.getByRole('button',{name:'Open menu',exact:true}).click();
+  await page.locator('.brand-home').click();
+  await page.locator('.workshop-intro').waitFor();
+  await page.locator('.language button').first().click();
 
   // The printed QR chooses the edition, and a later plain visit remembers it.
   await page.setViewportSize({width:1440,height:1000});
@@ -290,21 +293,21 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded rules overflow mobile');
   await page.locator('.language button').first().click();
   await page.goto(`${origin}/?edition=classic`);
-  await page.locator('.app-shell[data-edition="classic"]').waitFor();
-  await page.waitForFunction(()=>localStorage.getItem('wongo-edition')==='classic');
-  assert.equal(await page.locator('.workshop-intro').count(),0);
+  await page.locator('.app-shell[data-edition="pat-a-mat"]').waitFor();
+  await page.waitForFunction(()=>localStorage.getItem('wongo-edition')==='pat-a-mat');
+  assert.equal(await workshop.getAttribute('src'),editions['pat-a-mat'].artwork);
   await page.goto(origin);
-  await page.locator('.app-shell[data-edition="classic"]').waitFor();
+  await page.locator('.app-shell[data-edition="pat-a-mat"]').waitFor();
   await page.setViewportSize({width:1440,height:1000});
   await page.locator('.edition-switch select').selectOption('tacustav-2026');
   await page.locator('.workshop-intro').waitFor();
   await page.locator('.workshop-actions .primary-button').click();
   assert.equal(await page.locator('.workshop-intro').count(),0);
-  await page.locator('.edition-switch select').selectOption('classic');
+  await page.locator('.edition-switch select').selectOption('pat-a-mat');
   await page.goBack();
   await page.locator('.app-shell[data-edition="tacustav-2026"]').waitFor();
   await page.goForward();
-  await page.locator('.app-shell[data-edition="classic"]').waitFor();
+  await page.locator('.app-shell[data-edition="pat-a-mat"]').waitFor();
 
   const noStorage=await context.newPage();
   await noStorage.addInitScript(()=>{
@@ -312,7 +315,9 @@ try {
     Storage.prototype.setItem=()=>{throw new Error('Storage disabled');};
   });
   await noStorage.goto(`${origin}/?edition=tacustav-2026`);
-  await noStorage.locator('.workshop-intro').waitFor();
+  await noStorage.locator('[data-edition="tacustav-2026"] .workshop-intro').waitFor();
+  await noStorage.goto(origin+'/?edition=pat-a-mat');
+  await noStorage.locator('[data-edition="pat-a-mat"] .workshop-intro').waitFor();
   await noStorage.close();
 
   for (const [editionId, edition] of Object.entries(editions)) for (const lang of ['en', 'sk']) {
@@ -325,12 +330,17 @@ try {
     }
     assert.equal(await page.locator('.cover-access').getAttribute('href'),edition.url,'QR cover link points at wrong edition');
     await page.locator('.cover-qr').evaluate(image=>image.decode());
+    assert.equal(await page.locator('.cover-art').getAttribute('src'),edition.artwork);
+    assert.equal(await page.locator('.artwork img').count(),1,'The workbench and pieces share one photograph');
+    assert.ok(await page.locator('.cover-art').evaluate(img=>Math.abs(img.naturalWidth/img.naturalHeight-210/229)<.001),'The workbench scene fits the cover without cropping');
+    assert.ok((await page.locator('.cover-heading').textContent()).includes(edition.label));
     if(editionId==='tacustav-2026'){
-      assert.equal(await page.locator('.cover-art').getAttribute('src'),edition.artwork);
-      assert.equal(await page.locator('.artwork img').count(),1,'The workbench and pieces share one photograph');
-      assert.ok(await page.locator('.cover-art').evaluate(img=>Math.abs(img.naturalWidth/img.naturalHeight-210/229)<.001),'The workbench scene fits the cover without cropping');
       assert.equal(await page.locator('.sheet .axel-guide').count(),3,'Axel explains every rules page');
       await page.locator('.crew-photo-crop img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+    } else {
+      assert.deepEqual(await page.locator('.duo-guide strong').allTextContents(),['Pat','Mat',lang==='sk'?'Pat a Mat':'Pat and Mat']);
+      assert.equal(await page.locator('.duo-faces img').count(),4);
+      await page.locator('.duo-faces img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
     }
     const specs=await page.locator('.cover-specs').innerText();
     assert.ok(specs.includes('2–8') && specs.includes('30+'));
