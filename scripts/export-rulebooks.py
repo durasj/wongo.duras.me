@@ -1,93 +1,163 @@
+"""Generate three sheets of rules plus the edition cover from bilingual Markdown."""
 from pathlib import Path
-import re,html,json
-ROOT=Path(__file__).resolve().parents[1]
-EDITIONS=json.loads((ROOT/'src/data/editions.json').read_text())
-PHOTOGRAPHS=json.loads((ROOT/'src/data/tacustav-photos.json').read_text())
+import html
+import json
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+def read(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+EDITIONS = json.loads(read('src/data/editions.json'))
+PHOTOS = json.loads(read('src/data/tacustav-photos.json'))
+PIECES = json.loads(read('src/data/pieces.json'))
+BY_ID = {p['id']: p for p in PIECES}
+PALETTE = {p['color']: p['hex'] for p in PIECES}
+DIAGRAM = json.loads(subprocess.check_output(['node', ROOT/'scripts/lib/rulebook-diagrams.mjs']))
+CSS = read('scripts/rulebook-style.css') + ':root{' + ''.join(
+    f'--filament-{key}:{v};' for key,v in PALETTE.items()) + '}'
+
 def inline(s):
-    s=html.escape(s)
-    s=re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2">\1</a>',s)
-    return re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',s)
-def md(text):
-    lines=text.splitlines();out=[];i=0
-    while i<len(lines):
-        s=lines[i]
-        if not s: i+=1;continue
-        if s.startswith('#'):
-            h=len(s)-len(s.lstrip('#'));out.append(f'<h{h}>{inline(s[h:].strip())}</h{h}>');i+=1
-        elif s=='---':out.append('<hr>');i+=1
-        elif s.startswith('|'):
-            rows=[]
-            while i<len(lines) and lines[i].startswith('|'):
-                row=[x.strip() for x in lines[i].strip('|').split('|')];i+=1
-                if all(re.fullmatch(r':?-+:?',x) for x in row):continue
-                tag='th' if not rows else 'td';rows.append('<tr>'+''.join(f'<{tag}>{inline(x)}</{tag}>' for x in row)+'</tr>')
-            out.append('<table>'+''.join(rows)+'</table>')
-        elif re.match(r'(- |\d+\. )',s):
-            ordered=bool(re.match(r'\d+\. ',s));tag='ol' if ordered else 'ul';items=[]
-            while i<len(lines) and re.match(r'(- |\d+\. )',lines[i]):
-                items.append('<li>'+inline(re.sub(r'^(- |\d+\. )','',lines[i]))+'</li>');i+=1
-            out.append(f'<{tag}>'+''.join(items)+f'</{tag}>')
-        else:
-            para=[s];i+=1
-            while i<len(lines) and lines[i] and not re.match(r'(#|\||- |\d+\. )',lines[i]):para.append(lines[i]);i+=1
-            out.append('<p>'+inline(' '.join(para))+'</p>')
-    return '\n'.join(out)
-PALETTE={p['color']:p['hex'] for p in json.loads((ROOT/'src/data/pieces.json').read_text())}
-css=(ROOT/'scripts/rulebook-style.css').read_text()
-css+=':root{'+''.join(f'--filament-{color}:{value};' for color,value in PALETTE.items())+'}'
+    return re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', html.escape(s))
 
+def md(s):
+    blocks=[]
+    for block in s.strip().split('\n\n'):
+        if block.startswith('## '):
+            blocks.append('<h3>'+inline(block[3:])+'</h3>')
+        elif block.startswith('- ') or block.startswith('1. '):
+            tag = 'ul' if block.startswith('- ') else 'ol'
+            items = [inline(re.sub(r'^(- |\d+\. )','',line)) for line in block.splitlines()]
+            blocks.append(f'<{tag}>' + ''.join(f'<li>{item}</li>' for item in items) + f'</{tag}>')
+        elif block:
+            blocks.append('<p>'+inline(block)+'</p>')
+    return '\n'.join(blocks)
 
-def source_photo(person,lang):
-    source=PHOTOGRAPHS['sources'][person['source']]
-    x,y,width,height=person['crop']
-    image_style=f"width:{source['width']/width*100:.6f}%;left:{-x/width*100:.6f}%;top:{-y/height*100:.6f}%"
-    return f'<div class="crew-photo-crop" style="aspect-ratio:{width}/{height}"><img src="{source["src"]}" width="{source["width"]}" height="{source["height"]}" style="{image_style}" alt="{html.escape(person["alt"][lang])}"></div>'
+def columns(s,kind=''):
+    left,right=s.split('<!-- column -->')
+    return f'<div class="columns {kind}"><div>{md(left)}</div><div>{md(right)}</div></div>'
 
-def real_crew(lang):
-    photos=''.join(f'<figure class="crew-photo crew-photo--{person["id"]}">{source_photo(person,lang)}<figcaption>{html.escape(person["caption"][lang])}</figcaption></figure>' for person in PHOTOGRAPHS['crew'])
-    label='PRACOVNÁ SILA: RODINA' if lang=='sk' else 'WORKFORCE: FAMILY'
-    return f'<div class="real-crew"><div class="crew-paper-lines" aria-hidden="true"></div>{photos}<span class="crew-tape-label">{label}</span></div>'
+def guide(tip,sk,special):
+    if not special:
+        return '<aside class="guide">'+inline(tip)+'</aside>'
+    dog=next(c for c in PHOTOS['crew'] if c['id']=='dog')
+    source=PHOTOS['sources'][dog['source']]
+    x,y,w,h=dog['crop']
+    style=f"width:{source['width']/w*100:.5f}%;left:{-x/w*100:.5f}%;top:{-y/h*100:.5f}%"
+    name='Axel, stavby majster' if sk else 'Axel, site foreman'
+    return f'''<aside class="guide axel-guide"><div class="crew-photo-crop" style="aspect-ratio:{w}/{h}">
+    <img alt="" src="{source['src']}" style="{style}"></div>
+    <div><strong>{name}</strong><p>{inline(tip)}</p></div></aside>'''
 
-def axel_rules(content,lang,page):
-    # Narrate the existing instruction verbatim; never replace the underlying rules.
-    paragraph=re.search(r'<p>(?!<strong>)(.*?)</p>',content,re.S)
-    if not paragraph:return content
-    original=paragraph.group(1)
-    if lang=='sk':
-        text=[f'Som Axel. Stavby majster. {original} Džury nepreberám!',f'{original} Džury aj tam, kde ich nechcete? Pod mojím dozorom nie!',f'{original} Neviditeľné riešenia. Viditeľná úľava.'][page]
+def icon(i):
+    return DIAGRAM['icons'][str(i)]
+
+def inventory(sk):
+    tables=[]
+    for half in [PIECES[:8],PIECES[8:]]:
+        rows=''.join(f'''<tr data-piece="{p['id']}"><th scope="row"><div><b>#{p['id']:02d}</b>
+            {icon(p['id'])}</div></th><td>{p['quantity4']}</td><td>{p['quantity8']}</td></tr>''' for p in half)
+        labels=['Dielik','2–4 hráči','5–8 hráčov'] if sk else ['Piece','2–4 players','5–8 players']
+        head=''.join(f'<th scope="col">{l}</th>' for l in labels)
+        tables.append(f'<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+    return '<div class="columns inventory">'+''.join(tables)+'</div>'
+
+def layer(index,sk):
+    w,h=DIAGRAM['w'],DIAGRAM['h']
+    cells=[]
+    for xy,i in DIAGRAM['layers'][index].items():
+        x,y=map(int,xy.split(','))
+        p=BY_ID[i]
+        fg='#fff' if p['color'] in ('blue','red') else '#101726'
+        cells.append(f'''<g transform="translate({x*32} {(h-y-1)*32})">
+        <rect x="0.5" y="0.5" width="31" height="31" fill="{p['hex']}"/>
+        <text x="16" y="21" fill="{fg}" text-anchor="middle" font-size="14" font-weight="800">{i:02d}</text></g>''')
+    label=(('Spodná vrstva','Horná vrstva') if sk else ('Bottom layer','Top layer'))[index]
+    return f'<figure><svg viewBox="0 0 {32*w} {32*h}">{"".join(cells)}</svg><figcaption>{label}</figcaption></figure>'
+
+def example(sk):
+    label='Sada 01 · Karta 1 · Ťažká strana · Hod 6' if sk else 'Set 01 · Card 1 · Hard side · Roll 6'
+    pips=''.join(f'<circle cx="{x}" cy="{y}" r="2.1"/>' for x in (6,16) for y in (5,11,17))
+    die=f'<svg class="die" viewBox="0 0 22 22" aria-hidden="true">{pips}</svg>'
+    pieces=''.join(f'<figure>{icon(i)}<figcaption>#{i:02d}</figcaption></figure>' for i in DIAGRAM['ids'])
+    return f'''<section class="example" data-card="{DIAGRAM['card']}"><header>{die}<strong>{label}</strong>
+    <span>{DIAGRAM['code']}</span></header><div class="assembly"><div class="parts">{pieces}</div>
+    <div class="layers">{layer(0,sk)}{layer(1,sk)}</div></div></section>'''
+
+def gem(color):
+    return f'''<svg viewBox="0 0 76 60" aria-hidden="true" fill="{PALETTE[color]}">
+    <path d="M1 21 18 2H58L75 21 38 59Z"/><path d="M1 21H75L58 2H18Z" fill="#fff" opacity=".22"/>
+    <path d="M1 21H22L38 59Z" fill="#000" opacity=".16"/><path d="M54 21H75L38 59Z" fill="#000" opacity=".29"/>
+    <path d="M22 21 38 2 54 21Z" fill="#fff" opacity=".43"/><path d="M18 2 22 21H1Z" fill="#fff" opacity=".27"/>
+    <path d="M58 2 54 21H75Z" fill="#000" opacity=".14"/></svg>'''
+
+def gems(sk):
+    names=['Červený','Modrý','Zelený','Jantárový'] if sk else ['Red','Blue','Green','Amber']
+    points=['4 body','3 body','2 body','1 bod'] if sk else ['4 points','3 points','2 points','1 point']
+    items=''
+    for i,(color,n) in enumerate(zip(['red','blue','green','yellow'],[18,27,18,27])):
+        items+=f'<figure>{gem(color)}<figcaption>{names[i]} · {n}×<b>{points[i]}</b></figcaption></figure>'
+    return '<div class="gems">'+items+'</div>'
+
+def sheet(source,page,sk,special,edition_name):
+    title,rest=source.strip().split('\n',1)
+    rest,tip=rest.strip().rsplit('\n> ',1)
+    note=guide(tip,sk,special)
+    if page==2:
+        box,counts=rest.split('## ',1)
+        body=columns(box,'box')+md('## '+counts.split('<!-- inventory -->')[0])+inventory(sk)+note
+    elif page==3:
+        intro,game=rest.split('<!-- columns -->')
+        body='<div class="goal">'+md(intro)+'</div>'+columns(game.split('<!-- example -->')[0],'game')+example(sk)+note
     else:
-        text=[f'I’m Axel, the site foreman. {original} No gaps on my watch!',f'{original} Extra holes? Not on my watch!',f'{original} Invisible solutions. Visible relief.'][page]
-    dog=next(person for person in PHOTOGRAPHS['crew'] if person['id']=='dog')
-    label='Axel vysvetľuje pravidlá' if lang=='sk' else 'Axel explains the rules'
-    bubble=f'<aside class="axel-guide" aria-label="{label}"><div class="axel-photo">{source_photo(dog,lang)}</div><div class="axel-speech"><strong>Axel, stavby majster</strong><p>{text}</p></div></aside>'
-    return content[:paragraph.start()]+bubble+content[paragraph.end():]
+        rewards=rest.split('<!-- columns -->')[1].split('<!-- score -->')[0]
+        total='7 bodov' if sk else '7 points'
+        calc=f'<div class="calc">{gem("red")} 4 <i>+</i> {gem("blue")} 3 <i>=</i> {total}</div>'
+        body=gems(sk)+columns(rewards,'scoring')+f'<div class="score">{note}{calc}</div>'
+    section='Pravidlá hry' if sk else 'Game rules'
+    return f'''<section class="sheet page-{page}"><div class="brand"><b>{edition_name}</b><span>{section}</span></div>
+    <h2>{html.escape(title.removeprefix('# '))}</h2>{body}
+    <footer class="folio"><span>wongo.duras.me</span><b>{page} / 4</b></footer></section>'''
 
-def cover(lang,edition,config):
-    special=edition=='tacustav-2026'
-    sk=lang=='sk'
-    kicker=('Rodinný 3D hlavolam' if sk else 'A family 3D puzzle game')
-    title=('ROBÍME BORDEL. ABY TO ZAPADLO!' if sk else 'WE MAKE A MESS. THEN MAKE IT FIT!') if special else ('Dobré veci do seba zapadnú.' if sk else 'Good things fit together.')
-    subtitle=('Pravidlá stavby · Slovenské vydanie' if sk else 'Site rules · English edition') if special else ('Rodinné pravidlá · Slovenské vydanie' if sk else 'Family rulebook · English edition')
-    specs='2–8 hráčov / 9 kôl / 2 poschodia' if sk else '2–8 players / 9 rounds / 2 layers'
-    alt=('Rodinná partia Tačustav skladá hlavolamy s labradorom v prilbe.' if sk else 'The Tačustav family crew builds puzzles with a Labrador in a hard hat.') if special else ('Farebné priestorové dieliky Wongo na svetlom stole.' if sk else 'Colourful Wongo block pieces on a light tabletop.')
-    edition_label='TAČUSTAV EDITION <span class="cover-year">2026</span>' if special else ('Klasická edícia' if sk else 'Classic edition')
-    play='Hrať online' if sk else 'Play online'
-    qr=f'<a class="cover-access" href="{config["url"]}"><img class="cover-qr" src="/art/qr-{edition}.svg" width="132" height="132" alt="{play}: {config["url"]}"><strong>{play}</strong><span>wongo.duras.me</span></a>'
-    backdrop=config['artwork']
-    return f'<section class="rulebook-cover" aria-label="{subtitle}"><img class="cover-art" src="{backdrop}" width="1024" height="1536" alt="{alt}"><header class="cover-heading"><span class="cover-kicker">{kicker}</span><h1>WONGO</h1><div class="cover-edition">{edition_label}</div></header>{qr}<div class="cover-caption"><h2>{title}</h2><p>{subtitle}</p><p class="cover-specs">{specs}</p></div></section>'
+def cover(sk,special,edition,config,edition_name,title):
+    specs='2–8 hráčov · 30+ minút · 9 kôl · 10+' if sk else '2–8 players · 30+ minutes · 9 rounds · Ages 10+'
+    link='Riešenia' if sk else 'Solutions'
+    alt='Dieliky 04, 06, 10 a 15 zo zadania W3-H-033.' if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033.'
+    art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
+    if special:
+        people='Rodina s Axelom pri stole.' if sk else 'The family and Axel at the table.'
+        art=f'''<img class="cover-art" src="{config['artwork']}" alt="{people}">
+        <img class="models" src="{EDITIONS['classic']['artwork']}" alt="{alt}">'''
+    label=edition_name if special else ('Klasická edícia' if sk else 'Classic edition')
+    return f'''<section class="rulebook-cover" aria-label="{title}">
+    <header class="cover-heading"><h1>WONGO<span>3D</span></h1>
+    <div><b>{title}</b><span>{label}</span></div></header>
+    <div class="artwork">{art}</div>
+    <div class="cover-bottom"><div class="cover-specs">{specs}</div>
+    <a class="cover-access" href="{config['url']}"><div><b>{link}</b>wongo.duras.me</div>
+    <img class="cover-qr" src="/art/qr-{edition}.svg" alt="{link}"></a></div></section>'''
 
 for edition,config in EDITIONS.items():
+    special = edition=='tacustav-2026'
+    css = CSS + (read('scripts/tacustav-rulebook-style.css') if special else '')
     destination=ROOT/'public'/config['rulesPath'].lstrip('/')
     destination.mkdir(parents=True,exist_ok=True)
-    for lang,break1,break2,title,printlabel,back,section in [
-    ('en','## The building challenge','## Use the virtual puzzle library','Family rulebook','Print rulebook','Back to Wongo','Rules'),
-    ('sk','## Úloha pri skladaní','## Virtuálna knižnica zadaní','Rodinné pravidlá','Vytlačiť pravidlá','Späť na Wongo','Pravidlá')]:
-        source=(ROOT/f'docs/rulebook-{lang}.md').read_text();a,rest=source.split(break1,1);b,c=rest.split(break2,1);pages=[a,break1+b,break2+c]
-        body=''.join(f'<section class="sheet"><div class="brand"><span>{html.escape(config["name"])}</span><span class="mark">2–8 players · 9 rounds</span></div>{axel_rules(md(p),lang,i) if edition=='tacustav-2026' else md(p)}<footer class="folio"><span>WONGO 3D · {section} · {lang.upper()}</span><span>{i+2} / 4</span></footer></section>' for i,p in enumerate(pages))
-        if lang=='sk':body=body.replace('2–8 players · 9 rounds','2–8 hráčov · 9 kôl')
-        body=cover(lang,edition,config)+body
-        pdf_label='Stiahnuť PDF' if lang=='sk' else 'Download PDF'
-        edition_css=css+((ROOT/'src/crew.css').read_text()+(ROOT/'scripts/tacustav-rulebook-style.css').read_text() if edition=='tacustav-2026' else '')
-        result=f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(config["name"])} — {title}</title><style>{edition_css}</style></head><body data-edition="{edition}"><nav class="toolbar" aria-label="{title}"><a href="{config["url"]}">← {back}</a><div class="toolbar-actions"><a class="pdf-download" href="rulebook-{lang}.pdf" download>{pdf_label}</a><button type="button" onclick="window.print()">{printlabel}</button></div></nav><main>{body}</main></body></html>\n'
-        (destination/f'rulebook-{lang}.html').write_text(result)
-print('Generated both editions in English and Slovak: illustrated cover + 3 A4 rules pages each.')
+    for lang in ['sk','en']:
+        sk=lang=='sk'
+        title,back,download,print_label=(
+            ('Pravidlá hry','Späť na Wongo','Stiahnuť PDF','Vytlačiť') if sk else
+            ('Game rules','Back to Wongo','Download PDF','Print'))
+        name='Tačustav 2026' if special else 'Wongo 3D'
+        pages=read(f'docs/rulebook-{lang}.md').split('\n---\n')
+        assert len(pages)==3
+        body=cover(sk,special,edition,config,name,title)
+        body+=''.join(sheet(p,i,sk,special,name) for i,p in enumerate(pages,2))
+        result=f'''<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(config['name'])} — {title}</title><style>{css}</style></head>
+<body data-edition="{edition}"><nav class="toolbar" aria-label="{title}">
+<a href="{config['url']}">← {back}</a><div><a class="pdf-download" href="rulebook-{lang}.pdf" download>{download}</a>
+<button type="button" onclick="window.print()">{print_label}</button></div></nav><main>{body}</main></body></html>
+'''
+        (destination/f'rulebook-{lang}.html').write_text(result,encoding="utf-8")

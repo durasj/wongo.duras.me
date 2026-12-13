@@ -1,76 +1,97 @@
-# Wongo 3D
-## Family rulebook · English · Version 2.0 · Physical D6 cards
+# In the box
 
-**2–8 players · 9 rounds · Ages 10+ suggested · About 25–40 minutes**
+- **80** puzzle pieces in 16 shapes
+- **288** double-sided cards in 36 sets
+- **90** gems in 4 colours
+- **1** six-sided die
 
-Build on your printed card before time runs out. Everyone plays at once and earns gems. The website is optional for solutions and practice; you do not need it at the table. Wongo is an independent family adaptation inspired by Ubongo 3D Master, not an official product.
+<!-- column -->
 
-## What you need
+- **1** timer
+- **1** opaque bag
+- **1** rulebook with a QR code
 
-- The shared pool of 16 numbered shapes: **40 pieces for 2–4 players or 80 for 5–8**, in the manifest quantities. These are not personal complete sets. Cube pitch is 20 mm, with 0.5 mm edge chamfers.
-- **Double-sided A6 D6 cards**, a normal six-sided die, timer, opaque gem bag and score paper. The download has **36 numbered packs of 8 cards**. Easy is on the front, hard on the back. Each side has one footprint and six piece lists.
-- **90 gems:** 18 red, 27 blue, 18 green and 27 amber. One set works for every player count.
+## How many pieces to put out
 
-| Gem | Points |
-| --- | ---: |
-| Red | 4 |
-| Blue | 3 |
-| Green | 2 |
-| Amber | 1 |
+Use **40 pieces** for **2–4 players** or all **80 pieces** for **5–8 players**.
 
-## Set up
+<!-- inventory -->
 
-1. First group cards by the large **SADA / SET 01–36** label on both sides. Each pack contains eight cards; the A/B block and card number are shown separately. Shuffle **complete packs**, keep their cards together and choose nine packs for nine rounds. Keep used packs aside for four games without reusing cards; individual puzzles may recur. Everyone in a round must use the same set number, while each player solves their own footprint. Never deal unrelated cards: inventories are checked per pack and die face.
-2. For **2–4 players**, use only slots 1–4 (block A) or only 5–8 (block B) from one pack. Give each player a different card from that block. For **5–8**, use slots 1–N from one pack and the 80-piece pool. Smaller groups still fit.
-3. Choose **one common difficulty**. Easy uses three different colours; hard four pieces, one of each colour. Turn all cards to that side. The inventory guarantee does not cover mixed difficulties, mixed packs, or mixed blocks with 40 pieces.
-4. Use **two minutes per round**, or a longer agreed common limit. Give beginners a practice round.
-5. Display **nine blue and nine amber bonus gems**, one pair per round. Bag the rest: initially **18 of each colour**. Keep solutions hidden.
-
-## The building challenge
-
-The single footprint on your card applies to **all six die rows**. The row changes the pieces, not the board. Fill **every square exactly two cubes high**.
-
-- Use every listed piece once and add no extra pieces.
-- Rotate pieces freely in three dimensions; do not alter or mirror their shapes.
-- Leave no gaps or overlaps; nothing may project outside the footprint or above layer two.
-- The final build must stand on the table. You may lift and rearrange pieces while solving.
-
-Shallow grooves show the individual cubes. Judge the 20 mm lattice, not tiny decorative chamfer gaps. Colours and IDs identify pieces; board cells do not specify colours.
-
-## Play a round
-
-1. Deal cards from the next complete pack as described above. **Roll once for everybody.** Each player finds that die face on their card and takes exactly its listed pieces. Do not roll separately per player.
-2. Check the pieces, then start the shared timer. Solve your own footprint. On finishing, say **“Wongo!”**, leave the build in place and record the order. Others continue until time expires.
-3. Check finished builds before awarding gems. A mistake earns nothing unless fixed before the time limit. A displayed reference solution does not prove the player's build is correct.
-4. Every correct finisher draws **one random gem**. The fastest also takes the round's **blue** bonus; the second-fastest takes **amber**.
-5. Return unawarded bonuses to the bag and all pieces to the pool. Put the complete pack aside and use the next one. Do not retain pieces or mix packs.
-
-For an indistinguishable finish tie, draw lots for bonus order; all correct finishers still draw a gem. If **nobody** finishes, you may allow **one second chance**: restart the same timer once on the same cards and die result. Agree beforehand. If nobody then solves, return both bonuses to the bag. The round still counts; do not add rounds.
-
-## Win
-
-After round nine, total the gem points. Highest wins; **a tied highest score is a shared victory**. Gem count alone does not decide. Change the common level or timer between games to suit the group.
-
-## Use the virtual puzzle library
-
-Search the **W3 code beside the chosen die row**, not the D6 pack ID. It opens that piece list and a reference solution. The printed footprint may be rotated to share a common orientation; turn the card when comparing it with the screen.
-
-Choose **Try this puzzle** for practice with X/Y/Z rotations and two layer grids. The anchor is the lower corner of the piece's bounding box and may be empty. **+X points right; +Y points up.** Illegal overlaps and bounds are blocked. Any complete legal solution is accepted, even if different from the saved example. Partial practice builds may temporarily have unsupported cubes.
-
-Reveal the solution after the competitive round. Revealing it during a round makes that player's puzzle ineligible for rewards. Without WebGL, use numbered 2D layers. The website does not synchronize timers, rolls, finish order or scores.
-
-Every printed alternative is independently solved, and every common die result checked against the block's shared pool. This proves geometry and inventory availability, not printer tolerances or drop resistance.
-
-## Printing and care
-
-Print the **D6 physical cards** on 250 gsm, 320 × 450 mm stock in portrait. Select **actual size (100%)**, one PDF page per side and **long-edge duplex**. The deck has 72 pages on 36 sheets. Each sheet yields eight A6 cards (148 × 105 mm). Before cutting, measure the 40 mm guide and check that pack and card numbers match on both sides. Cut at the marks in the margins. Keep packs and blocks together.
-
-Models use 20 mm cubes, 0.5 mm chamfers, 0.1 mm layers, 3 walls and a 5% gyroid starting profile. Print a small fit sample first: low infill and printer settings need a physical test.
-
-## Solo practice
-
-Take any card, choose a side, roll and time yourself. No gems or multiplayer inventory checks are needed. Keep small pieces and gems away from children who might put them in their mouths.
+> Everyone shares the pieces. Sort them by shape in the middle of the table.
 
 ---
 
-**Reference:** [Albi's Ubongo 3D Master rulebook](https://albi.cz/data/files/products/50224/1662463648-ubongo_3d-master_manual_cz.pdf). Wongo's D6 packs, player counts, puzzles, inventory scheduling and 90-gem setup are custom adaptations.
+# How to play
+
+Everyone plays at once. Cover every square on your card **exactly two cubes high**. After nine rounds, the player with the most points from gems wins.
+
+<!-- columns -->
+
+## Before you start
+
+**Pick nine sets at random**, one for each round. Keep the eight cards with the same set number together.
+
+**Difficulty.** Everyone uses the same side of the cards. The easy side requires 3 pieces and the hard side requires 4.
+
+**Gems.** Set aside 9 pairs of bonus gems. Each pair has one blue gem and one amber gem. Put the remaining 72 gems in the bag, 18 of each colour.
+
+## How to deal
+
+**2–4 players** each take a card from block A (1–4) or block B (5–8). Use just one block per round.
+
+**5–8 players** use consecutive cards starting at 1. For example, with six players, deal cards 1 through 6.
+
+<!-- column -->
+
+## Each round
+
+1. **Deal cards** from one set. Give each player a different card.
+2. **Roll the die once for everyone.** Find that roll on your own card and take the pieces shown in that row.
+3. Once everyone has their pieces, **start the timer for 2 minutes**. You can agree on a longer time before the game.
+4. **Build** on the marked squares. Turn the pieces any way you like. Use each piece once. Your build must stand on its own with no gaps or overhangs.
+5. When you finish, call **“Wongo!”** and leave your build in place for checking. Remember the finishing order. Everyone else keeps playing until time runs out.
+
+<!-- example -->
+
+> Both layers must cover exactly the same squares. Each square shows the piece number.
+
+---
+
+# Scoring
+
+<!-- gems -->
+
+<!-- columns -->
+
+## After each round
+
+**Check the builds.** Any correct solution completed in time counts, even if it differs from the example. You can fix mistakes while the timer is running. Rank players by when they finished a correct build.
+
+**Everyone who solved their puzzle** draws one gem from the bag without looking. The two fastest players also get a bonus from this round’s pair.
+
+- **First** takes the blue gem.
+- **Second** takes the amber gem.
+
+If players finish together, draw lots to decide who gets each bonus.
+
+Put unused bonuses in the bag. Return all pieces to the table, set aside the used cards and take the next set.
+
+<!-- column -->
+
+## If nobody succeeds
+
+If everyone agreed before the game, restart the timer once. Keep the same cards, die roll and pieces.
+
+If nobody succeeds on the second try or you skip it, put both bonuses in the bag. The round still counts.
+
+## When to check a solution
+
+After the round, scan the QR code on the cover and enter the code next to your die roll, such as **W3-H-033**. Anyone who looks up the solution during the round gets no reward for that round.
+
+## End of the game
+
+After **9 rounds**, add up the values of all your gems. The highest total wins. Players tied for first share the win.
+
+<!-- score -->
+
+> A red gem from the bag and the blue bonus for first place earn you 7 points in total.

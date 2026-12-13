@@ -311,10 +311,19 @@ try {
       assert.equal(await page.locator('.sheet .axel-guide').count(),3,'Axel explains every rules page');
       await page.locator('.crew-photo-crop img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
     }
-    assert.ok((await page.locator('.cover-specs').innerText()).includes('2–8'));
+    const specs=await page.locator('.cover-specs').innerText();
+    assert.ok(specs.includes('2–8') && specs.includes('30+'));
+    assert.equal(await page.locator('.sheet').count(),3);
+    const quantities=await page.locator('.inventory tbody tr').evaluateAll(rows=>rows.map(row=>
+      [Number(row.dataset.piece), ...[...row.querySelectorAll('td')].map(td=>Number(td.textContent))]));
+    assert.deepEqual(quantities,pieces.map(p=>[p.id,p.quantity4,p.quantity8]));
+    assert.equal(await page.locator('.example').getAttribute('data-card'),'D6-01-1-H');
+    assert.equal(await page.locator('.layers text').count(),18);
     const printablePdf=await page.request.get(`${origin}${edition.rulesPath}/rulebook-${lang}.pdf`);
     assert.equal(printablePdf.status(),200);
-    assert.equal((await printablePdf.body()).subarray(0,4).toString(),'%PDF');
+    const contents=await printablePdf.body();
+    assert.equal(contents.subarray(0,4).toString(),'%PDF');
+    assert.equal(contents.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,4);
     await page.emulateMedia({ media: 'print' });
     const overflow = await page.locator('.sheet').evaluateAll(sheets => sheets.map(sheet => {
       const folio = sheet.querySelector('.folio').getBoundingClientRect();

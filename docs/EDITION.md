@@ -11,17 +11,13 @@ Both editions ship together on `main` at https://wongo.duras.me. The old edition
 
 `wongo-edition` in local storage stores just `classic` or `tacustav-2026`, with no timestamp or expiry. A valid explicit query value overrides storage; otherwise the remembered value is used, with Classic as the default. Unknown values are ignored. The sidebar selector and browser Back/Forward navigation update the selection. Storage-disabled browsers still work through explicit links. This is a cosmetic preference, not authentication; browser data clearing or eviction can remove it.
 
-## Art direction
+## Rulebooks and covers
 
-The user supplied Tačustav posters on 25 October 2026. Tačustav now uses **the actual photographs** from those posters: the man in the blue shirt, the man in the grey cap, the woman in the teal sweater, the woman in the pink shirt, and Axel in his hard hat. `src/data/tacustav-photos.json` records exact source regions; `RealCrew` and the rulebook generator clip the original JPEGs in layout. They do not redraw faces or invent new poses. The same five photographic regions appear in the website intro. At the user’s request, the printed cover now uses a reference-based photographic montage of this crew working on oversized game blocks, with Axel supervising. Rulebook thumbnails use the same cover scene.
+Both editions use four A4 pages in Slovak and English. The cover has the playing time (30+ minutes), player count, number of rounds, recommended age and an edition-specific QR code. The other pages cover the contents and quantities by player count, setup and play, then scoring. Each round uses the included two-minute timer. The players keep their gems and add up their points after nine rounds.
 
-**Axel, stavby majster**, is the rules narrator. His real photo and speech bubble introduce the web rules, the quick rules use his voice, and each printed rules page gives him an explanatory callout. Printed callouts retain the existing instruction verbatim and add a short joke. The classic edition retains its neutral artwork and factual rules presentation.
+The cover shows the actual printable models for set 01, card 1, hard side, roll 6 (W3-H-033). `scripts/render-rulebook.py` imports the four STL files and arranges them for the Classic artwork. Only rotations and translations are used after conversion from millimetres. The Tačustav cover places a separately generated family portrait above that same render. The portrait in `public/art/tacustav-construction.webp` was generated using the original family posters and the earlier construction cover as references. It contains no game pieces. The original source photographs in `public/art/tacustav/` remain untouched. The three tips in Tačustav use the original photo of Axel, stavby majster.
 
-Humour adapts the supplied slogans: “Robíme bordel, aby ste mali poriadok”, “Bordel na počkanie”, “Najlacnejšia pracovná sila? Rodina”, “Neviditeľné riešenia / viditeľný neporiadok”, “Džury aj tam, kde ich nechcete”, “Za omietkami sa skrývajú hriechy”, “Sebechválenie na max” and “Práca nás baví. A vás bude výsledok”. The game-specific twist is “Robíme bordel. Aby to zapadlo!” and Axel’s “Džury nepreberám!”. Both languages get corresponding jokes; geometry, scoring, timer and victory conditions are unchanged.
-
-Classic uses separate neutral artwork: matte voxel pieces and gems on an ivory tabletop. It keeps the standard interface without workshop imagery. Both editions have illustrated A4 rulebook covers in English and Slovak, with precise typeset titles and code-generated QR symbols.
-
-Classic artwork uses the built-in image generator; its prompt is in `docs/artwork/classic-cover-prompt.txt`, and the asset is `public/art/wongo-classic.webp`. The earlier generated Tačustav illustration and prompt are retained as superseded artwork, not displayed in the current edition. Source posters are stored byte-for-byte in `public/art/tacustav/`; the full-image assets preserve original quality while layout shows selected photographic regions. The source JPEGs stay unchanged. The new decorative cover scene is generated from the Classic block artwork and all three source posters, preserving recognizable people, clothing and Axel while showing them working on the blocks. Its prompt is in `docs/artwork/tacustav-construction-prompt.txt`. Typography and QR codes are added precisely in code.
+The piece tables use the same print orientations and projection code as the D6 cards. The example uses the stored solution rotated 180 degrees to match the printed card. Both layers must match the printed footprint. Typography, illustrations of the layers and the QR code remain vector artwork in the exported PDF.
 
 ## Palette and functional printing
 
@@ -31,15 +27,12 @@ Preserve the 16 shapes, physical dimensions, inventory counts, puzzle codes and 
 
 ## Regeneration
 
-- `npm run export:rulebooks` generates all four HTML rulebooks from shared bilingual rules and `scripts/rulebook-style.css`.
-- `WONGO_CHROMIUM_PATH=/path/to/chromium npm run export:rulebook-pdfs` builds and exports four PDFs. Omit the environment variable with a normal Playwright Chromium installation. If Ghostscript is installed, the script optimizes cover image encoding while keeping text and QR vectors. PDFs include a cover and three rules pages.
-- `python3 scripts/export-qr-codes.py` regenerates the committed SVG codes. Requires `python3 -m pip install qrcode`. Ordinary rulebook regeneration uses the committed SVGs and needs only Python's standard library.
-- Font files in `public/fonts/` include their OFL licences. No external font requests are needed.
-- `WONGO_RULEBOOK_EDITION=tacustav-2026 npm run export:rulebook-pdfs` regenerates only the two Tačustav PDFs when Classic has not changed.
+- Run `npm run export:rulebooks` to build the four HTML files from the two Markdown sources. Python 3 uses Node to read the shared card geometry and generate the diagrams. The comments in the Markdown mark columns and diagram positions.
+- Run `WONGO_CHROMIUM_PATH=/path/to/chromium npm run export:rulebook-pdfs` to regenerate the printable editions. Omit the variable for a normal Playwright Chromium installation. Set `WONGO_RULEBOOK_EDITION=tacustav-2026` for just the two Tačustav PDFs. The export checks page count and footer clearances.
+- Run `python3 scripts/export-qr-codes.py` only when QR links change. This requires the Python qrcode package. Local fonts in `public/fonts/` carry their OFL licences.
+- Only if refreshing the cover models, run `npm run generate:pieces` and then `blender -b -t 6 -P scripts/render-rulebook.py -- public/art/wongo-classic.webp` using Blender 4.3. Rebuild the PDFs afterwards.
+- Run `npm test`, `npm run build` and `npm run test:browser` with the same Chromium configuration. Verify the QR codes against the edition links above.
 
-Tests protect edition precedence, production QR links, storage persistence, switching, storage-disabled operation, desktop/mobile layout, both rulebook covers and all normal gameplay flows. Release validation also decodes QR symbols from each final rendered PDF.
-
-Physical rules now describe D6 A6 cards, a shared die and inventory-safe packs. Both editions/languages use the same mechanical rules. The default downloadable D6 set is 288 double-sided cards on 36 sheets of 320 × 450 mm, 250 gsm stock; the 1,000 individual puzzles remain available separately. Blue and red pieces use white geometric outlines; decorative cover artwork does not define print geometry.
 ## Source-photo integrity
 
 The following SHA-256 values pin the original uploaded JPEG bytes (no cropping or recompression of the source files):

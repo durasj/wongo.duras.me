@@ -1,76 +1,97 @@
-# Wongo 3D
-## Rodinné pravidlá · Slovenčina · Verzia 2.0 · Fyzické plániky D6
+# Obsah balenia
 
-**2–8 hráčov · 9 kôl · Odporúčaný vek 10+ · Približne 25–40 minút**
+- **80** herných dielikov v 16 tvaroch
+- **288** obojstranných kariet v 36 sadách
+- **90** drahokamov v 4 farbách
+- **1** šesťstenná hracia kocka
 
-Skladajte na vytlačenom plániku skôr, než vyprší čas. Všetci hrajú naraz a získavajú drahokamy. Web slúži na riešenia a tréning; pri stole ho nepotrebujete. Wongo je vlastná rodinná úprava inšpirovaná hrou Ubongo 3D Master, nie oficiálny produkt.
+<!-- column -->
 
-## Čo potrebujete
+- **1** časovač
+- **1** nepriehľadné vrecúško
+- **1** návod s QR kódom
 
-- Spoločnú zásobu 16 očíslovaných tvarov: **40 dielikov pre 2–4 hráčov alebo 80 pre 5–8**, v počtoch podľa zoznamu. Nejde o osobné kompletné súpravy. Raster kociek je 20 mm, skosenie hrán 0,5 mm.
-- **Obojstranné plániky D6 veľkosti A6**, bežnú šesťstennú kocku, časovač, nepriehľadné vrecúško a papier na skóre. Súbor má **36 očíslovaných sád po 8 kartách**. Ľahká strana je vpredu, ťažká vzadu. Na každej je jeden pôdorys a šesť zoznamov dielikov.
-- **90 drahokamov:** 18 červených, 27 modrých, 18 zelených a 27 jantárových. Jedna súprava stačí pre všetky počty hráčov.
+## Koľko dielikov vyložiť
 
-| Drahokam | Body |
-| --- | ---: |
-| Červený | 4 |
-| Modrý | 3 |
-| Zelený | 2 |
-| Jantárový | 1 |
+Pre **2–4 hráčov** pripravte **40 dielikov**. Pre **5–8 hráčov** použite všetkých **80**.
 
-## Príprava
+<!-- inventory -->
 
-1. Najprv zoskupte karty podľa veľkého označenia **SADA 01–36** na oboch stranách. Jedna sada obsahuje osem kariet; blok A/B a číslo karty sú uvedené samostatne. Zamiešajte **celé sady**, ich karty držte spolu a vyberte deväť sád na deväť kôl. Použité sady odkladajte bokom: vystačia na štyri partie bez opakovania kariet. Jednotlivé hlavolamy sa môžu zopakovať. V jednom kole musia mať všetci rovnaké číslo sady, ale každý skladá vlastný pôdorys. Nerozdávajte nesúvisiace karty: spotreba dielikov je overená pre konkrétnu sadu a hod.
-2. Pre **2–4 hráčov** použite iba karty 1–4 (blok A) alebo iba 5–8 (blok B) z jednej sady. Každému dajte inú kartu z toho bloku. Pre **5–8** použite karty 1 až N z jednej sady a zásobu 80 dielikov. Menšie skupiny sa tiež zmestia do zásoby.
-3. Zvoľte **jednu spoločnú náročnosť**. Ľahká strana používa tri rôzne farby, ťažká štyri dieliky, po jednom z každej farby. Všetky karty otočte na túto stranu. Overenie zásoby neplatí pri miešaní úrovní, rôznych sád ani blokov so 40 dielikmi.
-4. Limit sú **dve minúty na kolo**, prípadne dlhší dohodnutý spoločný čas. Začiatočníkom doprajte skúšobné kolo.
-5. Vyložte **deväť modrých a deväť jantárových bonusov**, po dvojici na kolo. Zvyšné drahokamy vložte do vrecúška: na začiatku **18 z každej farby**. Riešenia nechajte skryté.
-
-## Úloha pri skladaní
-
-Jeden pôdorys na plániku platí pre **všetkých šesť hodov**. Riadok mení iba dieliky, nie pôdorys. Vyplňte **každé políčko presne do výšky dvoch kociek**.
-
-- Každý uvedený dielik použite raz, žiadne ďalšie nepridávajte.
-- Dieliky ľubovoľne otáčajte v priestore; nemeňte ani zrkadlovo neobracajte ich tvar.
-- Nenechávajte medzery ani prekrytia. Nič nesmie vyčnievať mimo pôdorysu alebo nad druhé poschodie.
-- Hotové riešenie musí stáť na stole. Počas skladania môžete dieliky zdvíhať a presúvať.
-
-Jemné drážky zvýrazňujú jednotlivé kocky. Posudzujte 20 mm raster, nie drobné medzierky zo skosenia. Farby a čísla určujú dieliky; políčka neurčujú farby.
-
-## Priebeh kola
-
-1. Rozdajte plániky z ďalšej celej sady podľa prípravy. **Hoďte raz spoločne pre všetkých.** Každý nájde daný hod na svojej karte a vezme presne dieliky z jeho riadka. Nehádžte každému zvlášť.
-2. Skontrolujte dieliky a spustite spoločný časovač. Riešte vlastný pôdorys. Po dokončení zvolajte **„Wongo!“**, nechajte výtvor na mieste a zapíšte poradie. Ostatní pokračujú do konca limitu.
-3. Pred odmenami skontrolujte hotové riešenia. Chyba nemá nárok na odmenu, ak ju hráč neopraví v limite. Zobrazenie vzorového riešenia nenahrádza kontrolu výtvoru.
-4. Každý úspešný riešiteľ náhodne vytiahne **jeden drahokam**. Najrýchlejší navyše dostane **modrý** bonus kola a druhý najrýchlejší **jantárový**.
-5. Nepridelené bonusy vráťte do vrecúška a všetky dieliky do zásoby. Celú sadu odložte a použite ďalšiu. Nenechávajte si dieliky ani nemiešajte sady.
-
-Pri nerozlíšiteľnom poradí určite bonusové poradie žrebom; náhodný drahokam dostane každý úspešný riešiteľ. Ak nevyrieši **nikto**, môžete využiť **jednu druhú šancu**: raz spustite rovnaký časovač znova na tých istých kartách a s rovnakým hodom. Dohodnite sa pred hrou. Ak nikto neuspeje ani potom, vráťte oba bonusy. Kolo sa počíta; nepridávajte ďalšie.
-
-## Víťazstvo
-
-Po deviatich kolách spočítajte body za drahokamy. Vyhráva najvyšší súčet; **pri rovnakom najvyššom skóre sa hráči delia o víťazstvo**. Samotný počet drahokamov nerozhoduje. Spoločnú náročnosť alebo čas upravujte medzi hrami podľa skupiny.
-
-## Virtuálna knižnica zadaní
-
-Vyhľadajte **kód W3 pri zvolenom riadku hodu**, nie označenie sady D6. Zobrazí presný zoznam dielikov a vzorové riešenie. Pôdorys môže byť na plániku pootočený do spoločnej orientácie; pri porovnávaní s obrazovkou otočte kartu.
-
-V tréningu skladajte vlastné riešenie pomocou otáčania X/Y/Z a mriežok oboch poschodí. Kotviaci bod je dolný roh ohraničujúceho kvádra a môže byť prázdny. **+X smeruje doprava, +Y nahor.** Prekrytia a uloženia mimo plochy sa odmietnu. Platí každé úplné správne riešenie, aj odlišné od vzorového. Čiastočná zostava môže mať pri tréningu dočasne nepodopreté kocky.
-
-Riešenie odhaľte až po súťažnom kole. Odhalením počas kola hráč stráca nárok na odmenu. Bez WebGL použite očíslované 2D poschodia. Web nesynchronizuje medzi hráčmi časovač, hody, poradie ani skóre.
-
-Každá tlačená možnosť je nezávisle vyriešená a každý spoločný hod overený voči zásobe daného bloku. Dokazuje to geometriu a dostupnosť dielikov, nie tolerancie tlačiarne alebo odolnosť pri páde.
-
-## Tlač a starostlivosť
-
-Tlačte **fyzické plániky D6** na papier 250 g/m², 320 × 450 mm, na výšku. Zvoľte **skutočnú veľkosť (100 %)**, jednu stranu PDF na stranu hárka a **otáčanie po dlhej hrane**. Balík má 72 strán na 36 hárkoch. Z prvého hárka získate osem kariet A6 (148 × 105 mm). Pred rezaním zmerajte 40 mm mierku a skontrolujte čísla sád a kariet na líci a rube. Režte podľa značiek v okrajoch. Sady a bloky držte spolu.
-
-Modely majú raster 20 mm, skosenie 0,5 mm, vrstvy 0,1 mm, 3 steny a východiskovo 5 % gyroid. Najprv vytlačte skúšobné dieliky: nízka výplň aj tlačové nastavenia vyžadujú fyzický test.
-
-## Tréning pre jedného
-
-Vezmite ľubovoľný plánik, zvoľte stranu, hoďte a merajte si čas. Drahokamy ani kontrolu zásoby pre viac hráčov nepotrebujete. Malé dieliky a drahokamy držte mimo dosahu detí, ktoré by si ich mohli vložiť do úst.
+> Dieliky sú spoločné. Uprostred stola ich roztrieďte podľa tvaru.
 
 ---
 
-**Podklad:** [Pravidlá Ubongo 3D Master od Albi](https://albi.cz/data/files/products/50224/1662463648-ubongo_3d-master_manual_cz.pdf). Sady D6, počet hráčov, zadania, prideľovanie podľa zásoby a súprava 90 drahokamov sú vlastné úpravy Wongo.
+# Ako hrať
+
+Skladajte všetci naraz. Zakryte každé políčko na svojej karte presne **do výšky dvoch kociek**. Po deviatich kolách vyhráva hráč s najväčším počtom bodov za drahokamy.
+
+<!-- columns -->
+
+## Pred hrou
+
+**Náhodne vyberte 9 sád kariet**, jednu na každé kolo. Všetkých 8 kariet s rovnakým číslom sady nechajte spolu.
+
+**Zvoľte si spoločnú náročnosť.** Na ľahkej strane použite tri dieliky, na ťažkej štyri.
+
+**Pripravte 9 dvojíc drahokamov** na bonusy. Do každej dajte jeden modrý a jeden jantárový. Zvyšných 72 vložte do vrecúška, po 18 z každej farby.
+
+## Ako rozdať karty
+
+**Pri 2–4 hráčoch** rozdajte karty iba z bloku A (1–4) alebo iba z bloku B (5–8).
+
+**Pri 5–8 hráčoch** rozdávajte karty v poradí od čísla 1. Ak hráte šiesti, použite karty 1 až 6.
+
+<!-- column -->
+
+## Priebeh kola
+
+1. **Rozdajte karty** z jednej sady. Každý dostane inú kartu.
+2. **Hoďte kockou raz za všetkých.** Každý si vezme dieliky z riadka pri tomto hode na svojej karte.
+3. Keď máte všetci dieliky, **spustite časovač na 2 minúty**. Pred hrou si môžete dohodnúť dlhší čas.
+4. **Skladajte na vyznačenej ploche.** Dieliky môžete ľubovoľne otáčať. Každý použite raz. Stavba musí stáť sama, bez medzier a presahov.
+5. Keď skončíte, zvolajte **„Wongo!“** a nechajte stavbu na kontrolu. Zapamätajte si poradie. Ostatní skladajú ďalej až do konca limitu.
+
+<!-- example -->
+
+> Obe vrstvy zakrývajú rovnaké políčka. Čísla ukazujú, kam ktorý dielik patrí.
+
+---
+
+# Bodovanie
+
+<!-- gems -->
+
+<!-- columns -->
+
+## Po každom kole
+
+**Skontrolujte stavby.** Uznajte každé správne riešenie, aj keď sa líši od ukážky. Chyby môžete opraviť, kým beží čas. Do poradia sa ráta čas dokončenia opravy.
+
+Každý, kto vyriešil úlohu včas, si z vrecúška naslepo vytiahne **jeden drahokam**. Dvaja najrýchlejší dostanú aj bonus.
+
+- **Prvý** dostane modrý drahokam.
+- **Druhý** dostane jantárový drahokam.
+
+Ak viacerí skončili naraz, o poradí pri rozdeľovaní bonusov rozhodne žreb.
+
+Zvyšné bonusy z tohto kola vložte do vrecúška. Dieliky vráťte do spoločnej zásoby a použitú sadu odložte.
+
+<!-- column -->
+
+## Ak neuspel nikto
+
+Ak ste sa na tom pred hrou dohodli, spustite časovač ešte raz. Karty, hod aj dieliky zostávajú rovnaké.
+
+Ak ani potom nikto neuspeje alebo druhý pokus nehráte, vráťte oba bonusy do vrecúška. Kolo sa počíta.
+
+## Ako nájsť riešenie
+
+Po kole naskenujte QR kód na obálke. Na webe vyhľadajte kód pri svojom hode, napríklad **W3-H-033**. Kto si pozrie riešenie počas kola, za toto kolo nedostane odmenu.
+
+## Koniec hry
+
+Po **9 kolách** si každý spočíta body za všetky svoje drahokamy. Vyhráva najvyšší súčet. Pri rovnosti na prvom mieste sa hráči o víťazstvo delia.
+
+<!-- score -->
+
+> Za červený drahokam z vrecúška a modrý bonus za prvé miesto získate spolu 7 bodov.

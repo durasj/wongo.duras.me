@@ -9,7 +9,7 @@ Two editions share one production app at **https://wongo.duras.me**:
 
 The QR codes on both bilingual rulebook covers open the matching edition. The app remembers the choice in local storage without a timestamp or expiry; the sidebar edition selector changes it. Browser storage can still be cleared by the user or browser. Explicit edition links override a remembered choice. If storage is unavailable, the query parameter still works.
 
-Printable HTML/PDF rulebooks are at `/downloads/rulebook-en.html` and `/downloads/rulebook-sk.html` for Classic, and `/downloads/tacustav/rulebook-en.html` and `/downloads/tacustav/rulebook-sk.html` for Tačustav. Each has an illustrated cover with a QR code plus three rules pages. See `docs/EDITION.md` for artwork and regeneration details.
+Printable HTML/PDF rulebooks are at `/downloads/rulebook-en.html` and `/downloads/rulebook-sk.html` for Classic, and `/downloads/tacustav/rulebook-en.html` and `/downloads/tacustav/rulebook-sk.html` for Tačustav. Each has an illustrated cover with a QR code and three two-column pages for inventory, gameplay and scoring. See `docs/EDITION.md` for artwork and regeneration details.
 
 ## Run locally
 
@@ -52,7 +52,7 @@ npm run generate:puzzles
 npm run export:rulebooks
 ```
 
-The piece exporter requires only Node.js; the rulebook exporter uses Python 3's standard library. Regeneration refuses to overwrite published codes with different problems. The active W3 catalogue enforces the distinct-colour rule; retired F3 challenges remain in a verification archive and are never assigned or exposed as playable puzzles. Regression tests also freeze the current code mappings and physical piece geometries. See `docs/VALIDATION.md` and `docs/PIECES.md` for the checks and source provenance.
+The piece exporter requires only Node.js. The rulebook exporter uses Python 3 and the Node.js projection shared with printed cards. Regeneration refuses to overwrite published codes with different problems. The active W3 catalogue enforces the distinct-colour rule; retired F3 challenges remain in a verification archive and are never assigned or exposed as playable puzzles. Regression tests also freeze the current code mappings and physical piece geometries. See `docs/VALIDATION.md` and `docs/PIECES.md` for the checks and source provenance.
 
 ## Project layout
 
