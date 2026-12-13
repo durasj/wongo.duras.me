@@ -119,12 +119,10 @@ def cover(sk,special,edition,config,edition_name,title):
     specs='2–8 hráčov · 30+ minút · 9 kôl · 10+' if sk else '2–8 players · 30+ minutes · 9 rounds · Ages 10+'
     link='Riešenia' if sk else 'Solutions'
     alt='Dieliky 04, 06, 10 a 15 zo zadania W3-H-033.' if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033.'
-    art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
     if special:
-        people=('Axel má na bielej prilbe nápis „STAVBYVEDÚCI“. Za ním stoja chrbtom k nám štyria maliari v prilbách a maľujú stenu vo farbách dielikov.'
-                if sk else 'Axel wears a white hard hat marked “STAVBYVEDÚCI” (site foreman). Behind him, four painters in hard hats face the wall and paint it in the colours of the puzzle pieces.')
-        art=f'''<img class="cover-art" src="{config['artwork']}" alt="{people}">
-        <img class="models" src="{EDITIONS['classic']['artwork']}" alt="{alt}">'''
+        alt=('Na drevenom stole pred Axelom ležia dieliky 04, 06, 10 a 15 zo zadania W3-H-033. Axel má na prilbe nápis „STAVBYVEDÚCI“. Za ním štyria maliari maľujú stenu vo farbách dielikov.'
+             if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033 rest on a wooden workbench in front of Axel. His hard hat reads “STAVBYVEDÚCI” (site foreman). Behind him, four painters paint the wall in the colours of the pieces.')
+    art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
     label=edition_name if special else ('Klasická edícia' if sk else 'Classic edition')
     return f'''<section class="rulebook-cover" aria-label="{title}">
     <header class="cover-heading"><h1>WONGO<span>3D</span></h1>

@@ -1,6 +1,7 @@
 """Render the loose pieces for set 01, card 1, hard, roll 6 with Blender 4.3.
 Run node scripts/export-pieces.mjs first, then
 blender -b -t 6 -P scripts/render-rulebook.py -- public/art/wongo-classic.webp
+For Tačustav run bash scripts/render-tacustav-cover.sh instead.
 """
 import bpy
 import json
@@ -13,6 +14,7 @@ root = Path(__file__).resolve().parents[1]
 args = sys.argv[sys.argv.index('--')+1:]
 out = Path(args[0]).resolve()
 preview = 'preview' in args
+workbench = 'tacustav' in args
 folder = root / 'public/downloads/pieces'
 models = json.loads((folder/'manifest.json').read_text())['pieces']
 deck = json.loads((root/'src/data/dice-cards.json').read_text())
@@ -27,7 +29,7 @@ sc.cycles.samples=6 if preview else 72
 sc.cycles.use_denoising=False
 sc.cycles.max_bounces=5
 sc.render.resolution_x = 840 if preview else 2480
-sc.render.resolution_y = 560 if preview else 1654
+sc.render.resolution_y = round(sc.render.resolution_x * .59) if workbench else (560 if preview else 1654)
 sc.render.resolution_percentage=100
 sc.render.image_settings.file_format='WEBP'
 sc.render.image_settings.quality=95
@@ -46,8 +48,16 @@ def light(pos,size,power,tint):
     lamp.data.size=size
     lamp.data.color=tint
     point(lamp,(0,0,0))
-light((-7,-3,9),5,1000,(1,.94,.85))
-light((3,4,6),4,320,(.94,.97,1))
+if workbench:
+    # The window is to the left of the pieces and slightly behind them.
+    sc.render.film_transparent=True
+    sc.render.image_settings.color_mode='RGBA'
+    sc.world.color=(.50,.54,.63)
+    light((-7.5,1.0,9),5.2,1310,(1,.92,.79))
+    light((3,-5,6),7,351,(1,.96,.91))
+else:
+    light((-7,-3,9),5,1000,(1,.94,.85))
+    light((3,4,6),4,320,(.94,.97,1))
 def material(name,color,plastic=False):
     m=bpy.data.materials.new(name)
     m.use_nodes=True
@@ -67,7 +77,12 @@ def material(name,color,plastic=False):
         m.node_tree.links.new(bump.outputs['Normal'],shader.inputs['Normal'])
     return m
 bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.0002))
-bpy.context.object.data.materials.append(material('Ivory',(.90,.776,.60)))
+if workbench:
+    # Retain soft contact shadows and use the colour of the bench for bounce.
+    bpy.context.object.is_shadow_catcher=True
+    bpy.context.object.data.materials.append(material('Oak',(.52,.265,.11)))
+else:
+    bpy.context.object.data.materials.append(material('Ivory',(.90,.776,.60)))
 def piece(id,x,y,angle,upright=False):
     info=models[id-1]
     bpy.ops.wm.stl_import(filepath=str(folder/info['filename']))
@@ -88,14 +103,24 @@ def piece(id,x,y,angle,upright=False):
     ob.modifiers.new('Normals','WEIGHTED_NORMAL')
     rgb=tuple((int(info['hex'][i:i+2],16)/255)**2.2 for i in (1,3,5))
     ob.data.materials.append(material(info['color'],rgb,True))
-piece(4,-2.1,1.97,-16,True)
-piece(6,1.80,2.0,155)
-piece(10,-1.97,-2.47,121)
-piece(15,1.99,-2.36,20,True)
-bpy.ops.object.camera_add(location=(0,-20,19.4))
-cam=bpy.context.object
-point(cam,(0,0,.57))
-cam.data.type='ORTHO'
-cam.data.ortho_scale=10.25
+if workbench:
+    piece(4,-3.18,3.21,-21,True)
+    piece(6,2.55,3.87,141)
+    piece(10,-2.06,-2.42,132)
+    piece(15,2.44,-2.22,18,True)
+    bpy.ops.object.camera_add(location=(0,-15.5,10.3))
+    cam=bpy.context.object
+    point(cam,(0,0,.67))
+    cam.data.lens=44
+else:
+    piece(4,-2.1,1.97,-16,True)
+    piece(6,1.80,2.0,155)
+    piece(10,-1.97,-2.47,121)
+    piece(15,1.99,-2.36,20,True)
+    bpy.ops.object.camera_add(location=(0,-20,19.4))
+    cam=bpy.context.object
+    point(cam,(0,0,.57))
+    cam.data.type='ORTHO'
+    cam.data.ortho_scale=10.25
 sc.camera=cam
 bpy.ops.render.render(write_still=True)

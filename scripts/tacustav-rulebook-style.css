@@ -4,9 +4,6 @@
 [data-edition="tacustav-2026"] .cover-heading>div{display:block;text-align:right}
 [data-edition="tacustav-2026"] .cover-heading>div span{display:block;padding:0;border:0;font-size:.83em}
 [data-edition="tacustav-2026"] .artwork{height:229mm}
-[data-edition="tacustav-2026"] .artwork img{position:absolute;height:auto;left:0}
-[data-edition="tacustav-2026"] .cover-art{top:-2.74%}
-[data-edition="tacustav-2026"] .models{bottom:0;mask-image:linear-gradient(transparent 2.4%,#000 6.2%)}
 .axel-guide{padding:2.5mm 4mm;font-weight:550}
 .axel-guide strong{display:block;font-size:9pt;margin-bottom:.6mm}
 .crew-photo-crop{width:20mm;aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;background:#fff}
