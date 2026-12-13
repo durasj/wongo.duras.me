@@ -21,6 +21,10 @@ Three men and one woman in white hard hats paint a wall with their backs to the 
 
 The piece tables use the same print orientations and projection code as the D6 cards. The example uses the stored solution rotated 180 degrees to match the printed card. Both layers must match the printed footprint. Typography, illustrations of the layers and the QR code remain vector artwork in the exported PDF.
 
+The How to play tab reads the same four static HTML manuals at build time. The web layout omits print headers and footers and puts the piece counts and worked solution behind disclosures. Each language has a direct PDF download. The Tačustav intro uses the full workbench scene. Crew poster crops stay archived and are not displayed in the intro.
+
+The web thumbnails use `cardPolygons` with the same support-free orientations as the printed cards. The current rotation in practice uses the same projection with automatic view selection disabled. Rebuild the app after regenerating the manuals or the piece manifest.
+
 ## Palette and functional printing
 
 Flashforge PLA Matte, 1.75 mm: Mango Yellow (IDs 01–04), Blue (072C) (05–08), Red (09–12), Mint Green (13–16). Screen values originate in `src/data/pieces.json` and feed the pieces, sidebar swatches, logo, UI accents and score gems. Cream, ink and grey are neutral surfaces and text colours. Artwork shows approximate material colours.

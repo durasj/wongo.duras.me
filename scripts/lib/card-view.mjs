@@ -34,9 +34,9 @@ function view(cubes) {
   return {shapes, score: counts.sort((a,b)=>a-b).reduce((score,n)=>score*8+n,0)};
 }
 
-export function cardPolygons(cubes) {
+export function cardPolygons(cubes, chooseView = true) {
   let best = view(cubes);
-  for (let turn=1; turn<4; turn++) {
+  for (let turn=1; chooseView && turn<4; turn++) {
     cubes = cubes.map(([x,y,z]) => [-y,x,z]);
     const candidate = view(cubes);
     if (candidate.score > best.score) best = candidate;

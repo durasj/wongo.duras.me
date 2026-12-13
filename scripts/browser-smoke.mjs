@@ -9,6 +9,13 @@ const catalogue = [
 ];
 const editions = JSON.parse(await readFile(new URL('../src/data/editions.json', import.meta.url),'utf8'));
 const pieces = JSON.parse(await readFile(new URL('../src/data/pieces.json', import.meta.url),'utf8'));
+const assertCrew = async page => {
+  const photo = page.locator('.workshop-portrait img');
+  assert.equal(await photo.count(), 1);
+  assert.equal(await photo.getAttribute('src'), editions['tacustav-2026'].artwork);
+  await photo.evaluate(image => image.decode());
+  assert.match(await page.locator('.crew-specs').innerText(),/30\+/);
+};
 const normalized = cubes => {
   const mins = [0,1,2].map(axis=>Math.min(...cubes.map(v=>v[axis])));
   return cubes.map(v=>v.map((n,axis)=>n-mins[axis])).sort((a,b)=>a[2]-b[2]||a[1]-b[1]||a[0]-b[0]);
@@ -102,10 +109,8 @@ try {
 
   const isTacustav = await page.locator('.app-shell[data-edition="tacustav-2026"]').count() > 0;
   if (isTacustav) {
-    await page.locator('.workshop-portrait img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  await assertCrew(page);
     assert.equal(await page.locator('.workshop-intro').count(),1,'Edition intro is missing');
-    assert.equal(await page.locator('.workshop-portrait .crew-photo-crop img').count(),5,'The intro must show the original crew and Axel');
-  assert.ok((await page.locator('.workshop-portrait .crew-photo-crop img').evaluateAll(images=>images.map(image=>image.getAttribute('src')))).every(src=>src.startsWith('/art/tacustav/')&&src.endsWith('.jpg')),'Crew portraits must use the original photographs');
   await page.screenshot({path:'test-results/tacustav-intro-desktop.png'});
     await page.locator('.workshop-actions .primary-button').click();
     assert.equal(await page.locator('.workshop-intro').count(),0,'Start building must take the player to the puzzle');
@@ -172,8 +177,12 @@ try {
   await page.goBack();
   assert.match(await page.locator('.viewer-heading').innerText(),/W3-H-048/);
   await page.goForward();
-  await page.getByRole('heading',{name:'Sixteen shapes. Endless possibilities.',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'16 shapes in four colours',exact:true}).waitFor();
   assert.equal(await page.locator('.piece-tile').count(), 16);
+  const tileViews = await page.locator('.piece-tile svg.piece-icon').evaluateAll(nodes=>nodes.map(svg=>
+    Array.from(svg.querySelectorAll('polygon'),polygon=>polygon.getAttribute('points'))));
+  assert.equal(tileViews.length,16);
+  assert.ok(tileViews.every(view=>view.length>0));
   const stlLink = page.getByRole('link', { name: 'Download STL', exact: true });
   const stl = await page.request.get(origin + await stlLink.getAttribute('href'));
   assert.equal(stl.status(), 200);
@@ -240,11 +249,11 @@ try {
   if (isTacustav) {
     await page.setViewportSize({width:390,height:844});
     await page.goto(origin);
-    await page.locator('.workshop-portrait img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+  await assertCrew(page);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Edition intro overflows mobile width');
     await page.screenshot({path:'test-results/tacustav-intro-mobile.png',fullPage:true});
     await page.locator('.site-rules-link').click();
-    await page.locator('.rulebook-card').first().waitFor();
+    await page.locator('.manual-open').first().waitFor();
     await page.screenshot({path:'test-results/tacustav-rules-mobile.png',fullPage:true});
     await page.getByRole('button',{name:'Open menu',exact:true}).click();
     await page.locator('.brand-home').click();
@@ -256,9 +265,7 @@ try {
   await page.goto(`${origin}/?edition=tacustav-2026`);
   await page.locator('[data-edition="tacustav-2026"] .workshop-intro').waitFor();
   await page.waitForFunction(()=>localStorage.getItem('wongo-edition')==='tacustav-2026');
-  await page.locator('.workshop-portrait img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
-  assert.equal(await page.locator('.workshop-portrait .crew-photo-crop img').count(),5,'The intro must show the original crew and Axel');
-  assert.ok((await page.locator('.workshop-portrait .crew-photo-crop img').evaluateAll(images=>images.map(image=>image.getAttribute('src')))).every(src=>src.startsWith('/art/tacustav/')&&src.endsWith('.jpg')),'Crew portraits must use the original photographs');
+  await assertCrew(page);
   await page.screenshot({path:'test-results/tacustav-intro-desktop.png'});
   await page.goto(origin);
   await page.locator('.workshop-intro').waitFor();
@@ -266,10 +273,22 @@ try {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Remembered edition overflows mobile width');
   await page.screenshot({path:'test-results/tacustav-intro-mobile.png',fullPage:true});
   await page.locator('.site-rules-link').click();
-  assert.ok((await page.locator('.rulebook-card').first().getAttribute('href')).includes('/tacustav/'));
-  assert.ok((await page.locator('.axel-guide').innerText()).includes('Axel, stavby majster'));
-  assert.equal(await page.locator('.axel-guide img').getAttribute('src'),'/art/tacustav/dog-poster.jpg');
+  await page.locator('.manual-open').first().waitFor();
+  assert.ok((await page.locator('.manual-open').first().getAttribute('href')).includes('/tacustav/'));
+  assert.equal(await page.locator('.axel-guide').count(),3);
+  assert.match(await page.locator('.axel-guide').first().innerText(),/Axel, site foreman/);
+  assert.equal(await page.locator('.axel-guide img').first().getAttribute('src'),'/art/tacustav/axel-stavbyveduci.jpg');
   await page.screenshot({path:'test-results/tacustav-rules-mobile.png',fullPage:true});
+  await page.locator('.language button').last().click();
+  await page.getByText('Obsah balenia',{exact:true}).waitFor();
+  assert.match(await page.locator('.web-rules .specs').innerText(),/30\+ minút/);
+  assert.equal(await page.locator('.manual-links a[download]').first().getAttribute('href'),'/downloads/tacustav/rulebook-sk.pdf');
+  assert.equal(await page.locator('.axel-guide strong').first().innerText(),'Axel, stavbyvedúci');
+  for(const fold of await page.locator('.web-rules summary').all()) await fold.click();
+  assert.equal(await page.locator('.inventory tbody tr').count(),16);
+  assert.equal(await page.locator('.web-rules .gems figure').count(),4);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Expanded rules overflow mobile');
+  await page.locator('.language button').first().click();
   await page.goto(`${origin}/?edition=classic`);
   await page.locator('.app-shell[data-edition="classic"]').waitFor();
   await page.waitForFunction(()=>localStorage.getItem('wongo-edition')==='classic');
@@ -319,6 +338,9 @@ try {
     const quantities=await page.locator('.inventory tbody tr').evaluateAll(rows=>rows.map(row=>
       [Number(row.dataset.piece), ...[...row.querySelectorAll('td')].map(td=>Number(td.textContent))]));
     assert.deepEqual(quantities,pieces.map(p=>[p.id,p.quantity4,p.quantity8]));
+    const manualViews=await page.locator('.inventory tbody tr svg').evaluateAll(nodes=>nodes.map(svg=>
+      Array.from(svg.querySelectorAll('polygon'),polygon=>polygon.getAttribute('points'))));
+    assert.deepEqual(tileViews,manualViews,'Piece geometry and orientation must agree with the manual');
     assert.equal(await page.locator('.example').getAttribute('data-card'),'D6-01-1-H');
     assert.equal(await page.locator('.layers text').count(),18);
     const printablePdf=await page.request.get(`${origin}${edition.rulesPath}/rulebook-${lang}.pdf`);

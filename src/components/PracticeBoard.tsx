@@ -91,11 +91,11 @@ function PracticeEditor({ puzzle, language }: Props) {
           {[...required].map(([id, count]) => {
             const piece = getPiece(id), placedCount = countPlaced(id), unavailable = placedCount >= count;
             return <button key={id} type="button" data-practice-piece-id={id} className={`practice-piece-option${state.selectedId === id ? ' practice-piece-selected' : ''}`} disabled={unavailable} aria-pressed={state.selectedId === id && !unavailable} aria-label={`${language === 'sk' ? 'Vybrať dielik' : 'Select piece'} #${String(id).padStart(2, '0')}${unavailable ? `, ${t.placed}` : ''}`} onClick={() => { setState(previous => ({ ...previous, selectedId: id, orientation: normalize(piece.cubes) })); setAnnouncement(null); }}>
-              <PieceIcon cubes={piece.cubes} color={piece.hex} /><strong>#{id}</strong><small>{unavailable ? t.placed : count > 1 ? `${placedCount}/${count}` : `${piece.cubes.length} ◻`}</small>
+              <PieceIcon piece={piece} /><strong>#{id}</strong><small>{unavailable ? t.placed : count > 1 ? `${placedCount}/${count}` : `${piece.cubes.length} ◻`}</small>
             </button>;
           })}
         </div></fieldset>
-        {selectedAvailable && <div className="practice-orientation"><div className="practice-current"><PieceIcon cubes={state.orientation} color={getPiece(state.selectedId).hex} /><span>{t.orientation}<strong>#{state.selectedId}</strong></span></div><div className="practice-rotations">
+        {selectedAvailable && <div className="practice-orientation"><div className="practice-current"><PieceIcon piece={getPiece(state.selectedId)} orientation={state.orientation} /><span>{t.orientation}<strong>#{state.selectedId}</strong></span></div><div className="practice-rotations">
           {(['x', 'y', 'z'] as const).map(axis => <button type="button" key={axis} data-practice-rotate={axis} aria-label={language === 'sk' ? `Otočiť ${axis.toUpperCase()} o 90°` : `Rotate ${axis.toUpperCase()} 90°`} onClick={() => { setState(previous => ({ ...previous, orientation: rotateCubes(previous.orientation, axis) })); setAnnouncement(null); }}>{t.rotate} <strong>{axis.toUpperCase()}</strong></button>)}
         </div></div>}
         <div className="practice-anchor"><strong>{t.anchor}</strong><output aria-label={t.anchor}>x={state.anchor[0]}, y={state.anchor[1]}, z={state.anchor[2]}</output></div>
