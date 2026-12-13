@@ -9,6 +9,14 @@ const catalogue = [
 ];
 const editions = JSON.parse(await readFile(new URL('../src/data/editions.json', import.meta.url),'utf8'));
 const pieces = JSON.parse(await readFile(new URL('../src/data/pieces.json', import.meta.url),'utf8'));
+const assertWorkshopTips = async page => {
+  const guides = page.locator('.duo-guide');
+  assert.deepEqual(await guides.evaluateAll(tips => tips.map(tip => [
+    tip.querySelector('strong').textContent,
+    ...Array.from(tip.querySelectorAll('img'), img => img.getAttribute('src'))
+  ])), [['Pat','/art/pat.jpg'], ['Mat','/art/mat.jpg'], ['Pat','/art/pat.jpg']]);
+  await guides.locator('img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+};
 const assertCrew = async page => {
   const photo = page.locator('.workshop-portrait img');
   assert.equal(await photo.count(), 1);
@@ -257,7 +265,7 @@ try {
   assert.equal(await page.locator('.manual-art').getAttribute('src'),editions['pat-a-mat'].artwork);
   assert.equal(await page.locator('.manual-links a[download]').first().getAttribute('href'),'/downloads/rulebook-sk.pdf');
   assert.equal(await page.locator('.axel-guide').count(),0);
-  assert.deepEqual(await page.locator('.duo-guide strong').allTextContents(),['Pat','Mat','Pat a Mat']);
+  await assertWorkshopTips(page);
   await page.getByRole('button',{name:'Open menu',exact:true}).click();
   await page.locator('.brand-home').click();
   await page.locator('.workshop-intro').waitFor();
@@ -338,9 +346,7 @@ try {
       assert.equal(await page.locator('.sheet .axel-guide').count(),3,'Axel explains every rules page');
       await page.locator('.crew-photo-crop img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
     } else {
-      assert.deepEqual(await page.locator('.duo-guide strong').allTextContents(),['Pat','Mat',lang==='sk'?'Pat a Mat':'Pat and Mat']);
-      assert.equal(await page.locator('.duo-faces img').count(),4);
-      await page.locator('.duo-faces img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+      await assertWorkshopTips(page);
     }
     const specs=await page.locator('.cover-specs').innerText();
     assert.ok(specs.includes('2–8') && specs.includes('30+'));

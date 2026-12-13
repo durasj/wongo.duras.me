@@ -46,11 +46,9 @@ def ruler(special):
 
 def guide(tip,sk,special,page):
     if not special:
-        names={2:['Pat'],3:['Mat'],4:['Pat','Mat']}[page]
-        label=(' a ' if sk else ' and ').join(names)
-        photos=''.join(f'<img src="/art/{n.lower()}.jpg" alt="">' for n in names)
-        return f'''<aside class="guide duo-guide"><div class="duo-faces">{photos}</div>
-        <div><strong>{label}</strong><p>{inline(tip)}</p></div></aside>'''
+        name={2:'Pat',3:'Mat',4:'Pat'}[page]
+        return f'''<aside class="guide duo-guide"><img src="/art/{name.lower()}.jpg" alt="">
+        <div><strong>{name}</strong><p>{inline(tip)}</p></div></aside>'''
     name='Axel, stavbyvedúci' if sk else 'Axel, site foreman'
     return f'''<aside class="guide axel-guide"><div class="crew-photo-crop">
     <img alt="" src="/art/tacustav/axel-stavbyveduci.jpg"></div>

@@ -12,9 +12,7 @@ h1{font-size:51pt}
 .brand .ruler{height:1.75mm}
 .duo-guide{padding:2.5mm 4mm;font-weight:550}
 .duo-guide strong{display:block;font-size:9pt;margin-bottom:.6mm}
-.duo-faces{display:flex;flex:none}
-.duo-faces img{width:20mm;height:20mm;border-radius:50%}
-.duo-faces img+img{margin-left:-3mm;box-shadow:0 0 0 .6mm #faf4e3}
+.duo-guide img{flex:none;width:20mm;height:20mm;border-radius:50%}
 .page-3 .duo-guide{border-color:var(--filament-red)}
 @media screen and (max-width:820px){
  .cover-heading{height:17.5vw;padding-bottom:1.5vw}

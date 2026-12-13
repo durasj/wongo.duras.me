@@ -17,7 +17,7 @@ Both editions use four A4 pages in Slovak and English. The cover has the playing
 
 Both covers show the printable models from set 01, card 1, hard side, roll 6 (W3-H-033). `scripts/render-rulebook.py` imports the four STL files and applies only rotations and translations after conversion from millimetres. Both use the same perspective camera, left window light and oak shadow catcher. Each web introduction and rules page uses its own complete cover scene.
 
-The Pat a Mat scene in `public/art/pat-a-mat.webp` adapts the supplied character reference for the family edition. The pair stand behind a workbench with a crooked birdhouse. The tips on the three inside pages use portraits from that scene. Pat explains setup, Mat explains the two layers and they share the scoring example.
+The Pat a Mat scene in `public/art/pat-a-mat.webp` adapts the supplied character reference for the family edition. The pair stand behind a workbench with a crooked birdhouse. Each tip has one speaker and one portrait from that scene. Pat explains setup and scoring. Mat explains the two layers.
 
 The Tačustav scene in `public/art/tacustav-construction.webp` places the four pieces in front of Axel.
 
