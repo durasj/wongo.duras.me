@@ -10,7 +10,6 @@ def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
 
 EDITIONS = json.loads(read('src/data/editions.json'))
-PHOTOS = json.loads(read('src/data/tacustav-photos.json'))
 PIECES = json.loads(read('src/data/pieces.json'))
 BY_ID = {p['id']: p for p in PIECES}
 PALETTE = {p['color']: p['hex'] for p in PIECES}
@@ -41,13 +40,9 @@ def columns(s,kind=''):
 def guide(tip,sk,special):
     if not special:
         return '<aside class="guide">'+inline(tip)+'</aside>'
-    dog=next(c for c in PHOTOS['crew'] if c['id']=='dog')
-    source=PHOTOS['sources'][dog['source']]
-    x,y,w,h=dog['crop']
-    style=f"width:{source['width']/w*100:.5f}%;left:{-x/w*100:.5f}%;top:{-y/h*100:.5f}%"
-    name='Axel, stavby majster' if sk else 'Axel, site foreman'
-    return f'''<aside class="guide axel-guide"><div class="crew-photo-crop" style="aspect-ratio:{w}/{h}">
-    <img alt="" src="{source['src']}" style="{style}"></div>
+    name='Axel, stavbyvedúci' if sk else 'Axel, site foreman'
+    return f'''<aside class="guide axel-guide"><div class="crew-photo-crop">
+    <img alt="" src="/art/tacustav/axel-stavbyveduci.jpg"></div>
     <div><strong>{name}</strong><p>{inline(tip)}</p></div></aside>'''
 
 def icon(i):
@@ -126,8 +121,8 @@ def cover(sk,special,edition,config,edition_name,title):
     alt='Dieliky 04, 06, 10 a 15 zo zadania W3-H-033.' if sk else 'Pieces 04, 06, 10 and 15 from W3-H-033.'
     art=f'<img class="cover-art" src="{config["artwork"]}" alt="{alt}">'
     if special:
-        people=('Axel v bielej prilbe dohliada na partiu maliarov. Štyria ľudia v prilbách stoja chrbtom k nám a maľujú stenu vo farbách dielikov.'
-                if sk else 'Axel in a white hard hat supervises four painters in matching helmets. They face the wall and paint it in the colours of the puzzle pieces.')
+        people=('Axel má na bielej prilbe nápis „STAVBYVEDÚCI“. Za ním stoja chrbtom k nám štyria maliari v prilbách a maľujú stenu vo farbách dielikov.'
+                if sk else 'Axel wears a white hard hat marked “STAVBYVEDÚCI” (site foreman). Behind him, four painters in hard hats face the wall and paint it in the colours of the puzzle pieces.')
         art=f'''<img class="cover-art" src="{config['artwork']}" alt="{people}">
         <img class="models" src="{EDITIONS['classic']['artwork']}" alt="{alt}">'''
     label=edition_name if special else ('Klasická edícia' if sk else 'Classic edition')

@@ -9,8 +9,8 @@
 [data-edition="tacustav-2026"] .models{bottom:0;mask-image:linear-gradient(transparent 2.4%,#000 6.2%)}
 .axel-guide{padding:2.5mm 4mm;font-weight:550}
 .axel-guide strong{display:block;font-size:9pt;margin-bottom:.6mm}
-.crew-photo-crop{width:15.5mm;flex:none;position:relative;overflow:hidden;border-radius:50%;background:#fff}
-.crew-photo-crop img{position:absolute;height:auto}
+.crew-photo-crop{width:20mm;aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;background:#fff}
+.crew-photo-crop img{display:block;width:100%;height:auto}
 @media screen and (max-width:820px){
  [data-edition="tacustav-2026"] .cover-heading{height:16.14vw}
  [data-edition="tacustav-2026"] h1{font-size:9vw}
