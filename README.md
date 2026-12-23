@@ -96,7 +96,11 @@ Wongo is an independent family adaptation, not an official Ubongo product. Ubong
 
 Puzzle challenges are generated for Wongo rather than reproducing the commercial card collection.
 
-## Physical game: A6 D6 cards and chamfered pieces
+## Default D6 cards (210 × 100 mm)
+
+[Download the printed deck](/public/downloads/puzzles/Wongo-210x100-48-harkov.pdf). Print the 96 landscape pages at 100% on 48 sheets of 450 × 320 mm, 250 gsm stock. Use short-edge duplex. Check the 40 mm guides and cut at the crop marks for six cards per sheet, 288 in total. Keep this supplied PDF unchanged when regenerating the A6 files.
+
+## Alternate A6 deck
 
 `/downloads/puzzles/wongo-d6-20mm.pdf` and its Slovak `.html` companion contain **288 double-sided A6 cards in 36 numbered eight-card packs**: 72 printed pages on **36 duplex sheets**. Each side has one footprint and six distinct die-selected piece lists. There are 3,456 assignments drawn from **902 distinct verified puzzles**. The original 1,000-puzzle catalogue remains available in the app and `/downloads/puzzles/wongo-20mm-duplex.pdf`.
 
@@ -110,7 +114,7 @@ Run `npm run generate:print-kit` to regenerate meshes, D6 data, plates, print-ki
 
 The expanded deck adds 547 verified `WD6` puzzles; the online library now contains 1,547 puzzles including the unchanged original 1,000 `W3` entries. Sets 01–12 and every existing code retain their meanings. New sets 13–36 add different six-choice card faces, with usage balancing to reduce repeated individual puzzles. The 3,456 printed assignments use 902 unique puzzles: individual puzzles still recur. Keep used packs aside for four nine-round games without reusing a card.
 
-Already printed sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 48 pages on 24 duplex sheets of 320 × 450 mm stock. The full deck uses 36 sheets. Sort by the prominent SADA / SET number, then block and card slot.
+Already printed A6 sets 01–12? Print only `/downloads/puzzles/wongo-d6-expansion-13-36.pdf`: 48 pages on 24 duplex sheets of 320 × 450 mm stock. The full A6 deck uses 36 sheets. Sort by the prominent SADA / SET number, then block and card slot.
 
 ## Fit and central-bed revision (2026-10-31)
 

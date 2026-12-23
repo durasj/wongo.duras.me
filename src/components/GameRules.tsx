@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { ArrowDownToLine, ArrowUpRight, Printer } from 'lucide-react';
 import { editions, type EditionId } from '../lib/editions';
+import { printDeck } from '../lib/printDeck';
 import deck from '../data/dice-cards.json';
 
 type Language = 'sk'|'en';
@@ -59,8 +60,8 @@ export function GameRules({edition,language}:{edition:EditionId;language:Languag
             </a>
           </div>)}
         </div>
-        <a className="card-download" href="/downloads/puzzles/wongo-d6-20mm.pdf" download>
-          <Printer size={16}/>{sk?'Karty D6 na tlač':'Printable D6 cards'} · {deck.doubleSidedCards} {sk?'kariet':'cards'} · {deck.pressSheets} {sk?'hárkov':'sheets'}
+        <a className="card-download" href={printDeck.href} download>
+          <Printer size={16}/>{sk?'Karty D6 na tlač':'Printable D6 cards'} · {deck.doubleSidedCards} {sk?'kariet':'cards'} · {printDeck.size} · {printDeck.sheets} {sk?'hárkov':'sheets'}
         </a>
       </div>
       <img className="manual-art" src={config.artwork} alt={guide.alt}/>
