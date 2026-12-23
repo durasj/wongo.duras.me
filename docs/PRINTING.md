@@ -6,6 +6,18 @@ The cube pitch is **20 mm**. Models use a **0.5 mm 45-degree chamfer on every vo
 
 [Download the printed deck](/public/downloads/puzzles/Wongo-210x100-48-harkov.pdf). Print the 96 landscape pages at 100% on 48 sheets of 450 × 320 mm, 250 gsm stock. Use short-edge duplex. Check the 40 mm guides and cut at the crop marks for six cards per sheet, 288 in total. Keep this supplied PDF unchanged when regenerating the A6 files.
 
+### Card holders
+
+Use two holders per box. The [Bambu Studio project](../public/downloads/card-holders/Wongo-210x100-4-P1S-SUNLU-Matte-PETG.3mf) prints four upright on one P1S plate. Each holder measures 214.4 × 37.4 × 100 mm outside, with a 212 × 35 mm opening for a 32 mm stack. The walls and base are 1.2 mm thick.
+
+Open as a project and slice for a 0.4 mm nozzle and textured PEI plate. The SUNLU High Speed Matte PETG starting profile uses a 250 °C nozzle, 75 °C bed, 16 mm³/s flow limit and 0.16–0.28 mm variable layers without supports. Bambu Studio estimated 6 h 47 min and 303 g for all four. Physical fit and filament settings remain untested.
+
+For a different printer, use the [single-holder STL](../public/downloads/card-holders/Wongo-210x100-single.stl). To regenerate it from the [OpenSCAD source](../public/downloads/card-holders/Wongo-210x100.scad), run the following in `public/downloads/card-holders`.
+
+```sh
+openscad --export-format binstl -D copies=1 -o Wongo-210x100-single.stl Wongo-210x100.scad
+```
+
 ## Alternate A6 deck
 
 Download `/downloads/puzzles/wongo-d6-20mm.pdf` or its Slovak HTML companion. The file has **72 portrait pages on 36 duplex sheets of 250 gsm, 320 × 450 mm stock**, producing **288 double-sided A6 cards in 36 packs of eight**. Every card side has one footprint and six distinct die-selected piece lists. The pack contains 3,456 assignments drawn from **902 different independently verified puzzles**. The full original 1,000-puzzle single-card catalogue is retained separately at `/downloads/puzzles/wongo-20mm-duplex.pdf` and in the app.
